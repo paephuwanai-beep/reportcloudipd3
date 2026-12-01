@@ -7,430 +7,738 @@
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+
     <style>
         :root {
-            --primary-color: #4a90e2;
-            --secondary-color: #50e3c2;
-            --glass-bg: rgba(255, 255, 255, 0.4);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-            --text-dark: #2c3e50;
+            --bg-canvas: #eef0f4;
+            --dark-surface: #141518;
+            --dark-card: rgba(255, 255, 255, 0.08);
+            --dark-border: rgba(255, 255, 255, 0.14);
+            --accent-orange: #ff6b2b;
+            --accent-orange-glow: rgba(255, 107, 43, 0.35);
+            --accent-teal: #00b894;
+            --card-white: #ffffff;
+            --text-primary: #181a1f;
+            --text-secondary: #6b7280;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         html {
             scroll-behavior: smooth;
         }
 
-        /* Animated Background for Glassmorphism to pop */
         body {
             font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 20px;
-            padding-bottom: 20px;
-            color: var(--text-dark);
-            background: linear-gradient(45deg, #f3ec78, #af4261);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            position: relative;
+            padding: 16px;
             overflow-x: hidden;
         }
 
-        /* Animated Blobs in background */
-        body::before, body::after {
+        h1, h2, h3, h4, h5, h6, .font-kanit {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.5px;
+        }
+
+        /* Main App Shell (Tablet/Desktop Frame Look) */
+        .app-shell {
+            max-width: 1560px;
+            margin: 0 auto;
+            background: #f6f7f9;
+            border-radius: var(--radius-xl);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0,0,0,0.04);
+            overflow: hidden;
+            animation: appEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes appEntrance {
+            from { opacity: 0; transform: translateY(20px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ==========================================
+           DARK AMBIENT HERO SECTION (Inspired by Image)
+           ========================================== */
+        .hero-dark-zone {
+            background: radial-gradient(circle at 72% 45%, #5c4b37 0%, #2a2420 42%, #121316 85%);
+            color: #ffffff;
+            padding: 22px 28px 42px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle moving ambient glow */
+        .hero-dark-zone::before {
             content: '';
-            position: fixed;
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(255, 145, 77, 0.22) 0%, transparent 70%);
+            top: -120px;
+            right: 12%;
             border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            animation: floatBlob 20s infinite alternate;
-        }
-        body::before {
-            width: 500px;
-            height: 500px;
-            background: rgba(80, 227, 194, 0.6);
-            top: -100px;
-            left: -100px;
-        }
-        body::after {
-            width: 400px;
-            height: 400px;
-            background: rgba(74, 144, 226, 0.6);
-            bottom: -50px;
-            right: -50px;
-            animation-delay: -10s;
+            pointer-events: none;
+            animation: ambientPulse 8s ease-in-out infinite alternate;
         }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        @keyframes ambientPulse {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.7; }
+            100% { transform: scale(1.25) translate(-30px, 20px); opacity: 1; }
         }
 
-        @keyframes floatBlob {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 100px) scale(1.2); }
-        }
-
-        /* Glassmorphism Utility Class */
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            box-shadow: var(--glass-shadow);
-        }
-
-        .container-fluid.main-layout {
+        /* Top Navigation Bar */
+        .top-navbar {
             display: flex;
-            flex-grow: 1;
-            padding: 0;
-            max-width: 1600px; /* Constrain max width for ultra-wide screens */
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 5;
         }
 
-        /* Sidebar Glass */
-        .sidebar {
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-orange), #ff8f50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px var(--accent-orange-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .brand-badge:hover .brand-icon {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .brand-title {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Pill Navigation Tabs */
+        .nav-pills-modern {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--dark-border);
+            border-radius: 999px;
+            padding: 5px;
+            display: inline-flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .nav-pills-modern .nav-link {
+            color: rgba(255, 255, 255, 0.72);
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 500;
+            border: none;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pills-modern .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-pills-modern .nav-link.active {
+            background: var(--accent-orange);
+            color: #ffffff;
+            box-shadow: 0 4px 16px var(--accent-orange-glow);
+        }
+
+        .nav-count-pill {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Right Utility Controls in Navbar */
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .live-status-chip {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--dark-border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            animation: pulseGreen 2s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        .btn-dark-glass {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid var(--dark-border);
+            color: #fff;
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-dark-glass:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-orange-glow {
+            background: var(--accent-orange);
+            border: none;
+            color: #fff;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px var(--accent-orange-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-orange-glow:hover {
+            background: #ff7e47;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 43, 0.5);
+        }
+
+        /* Hero Center Identity & Side Telemetry */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .hero-stat-left {
+            text-align: left;
+        }
+
+        .hero-stat-right {
+            text-align: right;
+        }
+
+        .hero-stat-label {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 4px;
+        }
+
+        .hero-big-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+
+        /* Equalizer Bar Animation */
+        .mini-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 28px;
+            margin-top: 10px;
+        }
+
+        .mini-bars span {
+            width: 3px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 3px;
+            animation: barBounce 1.8s ease-in-out infinite alternate;
+        }
+
+        .mini-bars span:nth-child(odd) { animation-delay: 0.3s; }
+        .mini-bars span:nth-child(3n) { animation-delay: 0.6s; }
+
+        @keyframes barBounce {
+            0% { height: 6px; opacity: 0.4; }
+            100% { height: 26px; opacity: 1; }
+        }
+
+        .hero-center-profile {
+            text-align: center;
+            max-width: 520px;
+        }
+
+        .hero-avatar-ring {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin: 0 auto 14px auto;
+            background: linear-gradient(135deg, #ff8f50, #ff6b2b);
+            padding: 3px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1e222b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            color: #fff;
+        }
+
+        .hero-main-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 12px;
+        }
+
+        .hero-id-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ==========================================
+           FLOATING KPI BENTO STRIP (Overlapping Edge)
+           ========================================== */
+        .kpi-strip-wrapper {
+            padding: 0 28px;
+            margin-top: -26px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .kpi-bento-card {
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.03);
+            transition: var(--transition-smooth);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-title {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 0;
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .kpi-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 14px;
+        }
+
+        .kpi-icon-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #f3f4f6;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .kpi-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* ==========================================
+           WORKSPACE AREA (Sidebar + Bento Grid)
+           ========================================== */
+        .workspace-body {
+            padding: 24px 28px 36px 28px;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        /* Clean Sidebar TOC */
+        .toc-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             position: sticky;
             top: 20px;
-            height: calc(100vh - 40px);
+            max-height: calc(100vh - 40px);
             overflow-y: auto;
-            padding: 20px;
-            margin-right: 20px;
-            margin-left: 20px;
-            flex-shrink: 0;
-            width: 300px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,0.5) transparent;
-        }
-        
-        /* Custom Scrollbar for webkit */
-        .sidebar::-webkit-scrollbar { width: 6px; }
-        .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.5); border-radius: 10px; }
-
-        .sidebar .card-header {
-            background: transparent;
-            border-bottom: 2px solid rgba(255,255,255,0.3);
-            margin-bottom: 15px;
-            padding-bottom: 10px;
         }
 
-        .main-content-area {
-            flex-grow: 1;
-            min-width: 0;
-            margin-right: 20px;
-        }
+        .toc-sidebar::-webkit-scrollbar { width: 5px; }
+        .toc-sidebar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
 
-        .main-container {
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        /* Header Glass */
- .header {
-    background: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    color: var(--text-dark);
-    padding: 35px 25px;
-    border-radius: 24px;
-    text-align: center;
-    margin-bottom: 25px;
-    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
-    position: relative;
-}
-
-.app-logo-text {
-    font-family: 'Google Sans', 'Kanit', sans-serif;
-    font-size: 3rem;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    
-    /* สีตัวอักษรน้ำเงินเข้มชัดเจน ไม่เอาสีขาว */
-    color: #1e3c72;
-    
-    /* เอฟเฟกต์ตัวนูน 3D สวยงาม คมชัด อ่านง่าย */
-    text-shadow: 
-        1px 1px 0px rgba(255, 255, 255, 0.9), 
-        -1px -1px 0px rgba(0, 0, 0, 0.1),
-        0 4px 12px rgba(31, 38, 135, 0.18);
-}
-
-.app-logo-icon {
-    color: #203a43;
-    margin-right: 12px;
-    font-size: 2.8rem;
-    filter: drop-shadow(2px 3px 5px rgba(0, 0, 0, 0.15));
-}
-
-/* Nav Tabs Glass */
-.nav-tabs {
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 15px;
-    padding: 8px;
-    margin-bottom: 20px;
-    border: 1px solid rgba(255,255,255,0.3);
-    display: flex;
-    gap: 10px;
-}
-
-.nav-tabs .nav-link {
-    border: none;
-    border-radius: 12px;
-    color: var(--text-dark);
-    font-weight: 600;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    padding: 12px 25px;
-    background: transparent;
-}
-
-.nav-tabs .nav-link:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-}
-
-.nav-tabs .nav-link.active {
-    background: rgba(255, 255, 255, 0.7);
-    color: #1e3c72;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(255,255,255,0.8);
-}
-
-        /* Glass Cards for Reports */
-        .card {
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-            height: 100%; /* For uniform grid heights */
-        }
-
-        .card:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            background: rgba(255, 255, 255, 0.55);
-        }
-
-        /* Clarified Card Headers */
-        .card-header {
-            background: rgba(255, 255, 255, 0.65);
-            border-bottom: 2px solid rgba(255, 255, 255, 0.8);
-            border-radius: 20px 20px 0 0 !important;
-            padding: 18px 20px;
-            display: flex;
-            align-items: center;
-            transition: background 0.3s ease;
-        }
-        
-        .card-header:hover {
-            background: rgba(255, 255, 255, 0.85);
-        }
-
-        .card-header h6, .card-header h5 {
-            margin: 0;
-            font-weight: 700;
-            color: #0b1c2d;
-            font-size: 1.3rem;
-            letter-spacing: 0.2px;
-            text-shadow: 1px 1px 0px rgba(255, 255, 255, 1);
-            display: flex;
-            align-items: center;
-            width: 100%;
-        }
-
-        .header-icon-wrapper {
-            background: linear-gradient(135deg, var(--primary-color), #8e44ad);
-            color: white;
-            width: 42px;
-            height: 42px;
-            font-size: 1.25rem;
-            border-radius: 12px;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            flex-shrink: 0;
-        }
-
-        /* Glass Inputs */
-        .form-control {
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 12px;
-            color: var(--text-dark);
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus {
-            background: rgba(255, 255, 255, 0.8);
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
-        }
-
-        /* Buttons */
-        .btn {
-            border-radius: 10px;
+        .toc-header {
+            font-family: 'Kanit', sans-serif;
             font-weight: 600;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary { background: rgba(74, 144, 226, 0.8); color: white; }
-        .btn-success { background: rgba(80, 227, 194, 0.8); color: #1a252f; border-color: rgba(255,255,255,0.5);}
-        .btn-warning { background: rgba(245, 166, 35, 0.8); color: white; }
-        .btn-danger { background: rgba(208, 2, 27, 0.8); color: white; }
-        .btn-info { background: rgba(91, 192, 222, 0.8); color: white; }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
-        }
-
-        /* Search Bar Area */
-        .search-container {
-            background: rgba(255, 255, 255, 0.3);
-            padding: 15px 20px;
-            border-radius: 15px;
-            margin-bottom: 25px;
-            border: 1px solid rgba(255,255,255,0.4);
+            font-size: 1.05rem;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f0f2f5;
             display: flex;
             align-items: center;
-            gap: 15px;
-        }
-        
-        .search-input-group {
-            position: relative;
-            flex-grow: 1;
-        }
-        
-        .search-input-group i {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #666;
-        }
-        
-        .search-input-group .form-control {
-            padding-left: 45px;
-            font-size: 1.1rem;
-            border-radius: 20px;
+            justify-content: space-between;
         }
 
-        /* Table of Contents Links */
         .toc-link {
             display: flex;
             align-items: center;
-            padding: 12px 15px;
-            margin-bottom: 8px;
-            background: rgba(255, 255, 255, 0.3);
-            border: 1px solid rgba(255,255,255,0.4);
+            padding: 10px 12px;
+            margin-bottom: 4px;
             border-radius: 12px;
             text-decoration: none;
-            color: var(--text-dark);
+            color: #4b5563;
+            font-size: 0.9rem;
             font-weight: 600;
+            transition: all 0.22s ease;
+        }
+
+        .toc-link i {
+            width: 22px;
+            color: #9ca3af;
+            margin-right: 8px;
+            transition: color 0.22s ease;
+        }
+
+        .toc-link:hover {
+            background: #f3f4f6;
+            color: var(--text-primary);
+            transform: translateX(4px);
+        }
+
+        .toc-link:hover i {
+            color: var(--accent-orange);
+        }
+
+        .toc-link.active-toc {
+            background: #fff4ef;
+            color: var(--accent-orange);
+        }
+
+        .toc-link.active-toc i {
+            color: var(--accent-orange);
+        }
+
+        /* Content Container */
+        .content-stage {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        /* Bento Cards */
+        .bento-card {
+            background: var(--card-white);
+            border: none;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: var(--transition-smooth);
+            height: 100%;
+            overflow: hidden;
+            animation: cardFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        .bento-card-header {
+            padding: 18px 22px;
+            background: #ffffff;
+            border-bottom: 1px solid #f1f3f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .bento-card-title {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-squircle {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .status-pill-soft {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+
+        .status-pill-soft.done {
+            background: #e6f9f3;
+            color: #009975;
+        }
+
+        /* Search Bar Pill */
+        .search-bar-bento {
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .search-input-wrap input {
+            padding-left: 44px;
+            border-radius: 999px;
+            background: #f6f7f9;
+            border: 1px solid transparent;
+            height: 44px;
+            font-size: 0.98rem;
+        }
+
+        .search-input-wrap input:focus {
+            background: #fff;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 4px rgba(255, 107, 43, 0.12);
+        }
+
+        /* Modern Form Controls */
+        .form-control-modern {
+            background: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
             transition: all 0.2s ease;
         }
-        
-        .toc-link:hover, .toc-link.active-toc {
-            background: rgba(255, 255, 255, 0.7);
-            transform: translateX(5px);
-            color: var(--primary-color);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            border-color: white;
+
+        .form-control-modern:focus {
+            background: #ffffff;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.12);
+            outline: none;
         }
-        
-        .toc-link i {
-            width: 25px;
+
+        /* Link Items List (Registry & Events) */
+        .link-row-item {
+            background: #f9fafb;
+            border: 1px solid #eef0f3;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .link-row-item:hover {
+            background: #ffffff;
+            border-color: #d1d5db;
+            transform: translateX(4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Saved Report Box */
+        .saved-report-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        /* Gauge Widget Card (Inspired by bottom center widget in image) */
+        .gauge-widget {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             text-align: center;
-            margin-right: 10px;
-            color: var(--primary-color);
+            margin-bottom: 22px;
         }
 
-        /* Link Items (Registry) */
-        .link-item {
-            background: rgba(255, 255, 255, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-
-        .link-item:hover {
-            background: rgba(255, 255, 255, 0.7);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        /* Alerts inside cards */
-        .alert-success {
-            background: rgba(80, 227, 194, 0.2);
-            border: 1px solid rgba(80, 227, 194, 0.4);
-            color: #1a252f;
-            border-radius: 12px;
-        }
-
-        /* Floating Button */
+        /* Floating Scroll Top */
         .floating-btn {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 28px;
+            right: 28px;
             z-index: 1000;
             border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            border: 1px solid rgba(255,255,255,0.5);
-            background: rgba(74, 144, 226, 0.8);
-            backdrop-filter: blur(10px);
+            width: 52px;
+            height: 52px;
+            border: none;
+            background: var(--dark-surface);
             color: white;
-            font-size: 24px;
-            box-shadow: var(--glass-shadow);
-            transition: all 0.3s ease;
+            font-size: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: var(--transition-smooth);
             display: none;
             cursor: pointer;
         }
-        .floating-btn:hover { transform: scale(1.1); background: rgba(74, 144, 226, 1); }
 
-        /* Hover Preview Box Styles */
+        .floating-btn:hover {
+            background: var(--accent-orange);
+            transform: translateY(-4px) scale(1.06);
+        }
+
+        /* Hover Preview Box */
         #hoverPreviewBox {
             position: fixed;
             z-index: 10000;
-            width: 500px;
-            height: 350px;
-            background: rgba(255, 255, 255, 0.9);
+            width: 480px;
+            height: 330px;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.8);
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-            display: none; /* Flex when visible */
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+            display: none;
             flex-direction: column;
-            pointer-events: none; /* Important: prevents cursor flickering */
+            pointer-events: none;
             overflow: hidden;
             opacity: 0;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            transform: translateY(6px);
         }
+
         #hoverPreviewBox.show {
             opacity: 1;
+            transform: translateY(0);
         }
+
         #hoverPreviewBox header {
-            padding: 10px 15px;
-            background: rgba(255,255,255,0.7);
-            border-bottom: 1px solid rgba(200,200,200,0.3);
-            font-weight: bold;
-            font-size: 0.95rem;
-            color: #1e3c72;
+            padding: 10px 16px;
+            background: #141518;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #ffffff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -438,487 +746,702 @@
             align-items: center;
             gap: 8px;
         }
+
         #hoverPreviewBox iframe {
             flex-grow: 1;
             border: none;
             width: 100%;
             height: 100%;
-            background: transparent;
         }
 
-        /* Mobile adjustments */
+        /* Modals */
+        .modal-content-modern {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        /* Responsive Adjustments */
         @media (max-width: 992px) {
-            .container-fluid.main-layout { flex-direction: column; }
-            .sidebar {
-                position: static;
-                width: auto;
-                height: auto;
-                max-height: 300px;
-                margin: 0 20px 20px 20px;
+            body { padding: 8px; }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
             }
-            .main-content-area { margin-right: 0; padding: 0 20px; }
-            .search-container { flex-direction: column; align-items: stretch; }
-            #clearSearchBtn { width: 100%; }
-            #hoverPreviewBox { display: none !important; } /* Disable hover preview on mobile */
+            .hero-stat-left, .hero-stat-right {
+                display: none;
+            }
+            .hero-main-title { font-size: 2rem; }
+            .workspace-body {
+                flex-direction: column;
+                padding: 20px 16px;
+            }
+            .toc-sidebar {
+                display: none;
+            }
+            .kpi-strip-wrapper { padding: 0 16px; }
+            #hoverPreviewBox { display: none !important; }
         }
     </style>
 </head>
 
 <body>
-    <div class="container-fluid main-layout">
-        <div class="sidebar glass-panel d-none d-lg-block">
-            <div class="card-header">
-                <h5><i class="fas fa-list-ul header-icon-wrapper" style="width:30px;height:30px;font-size:14px;background:rgba(255,255,255,0.5);color:#333;"></i> สารบัญเนื้อหา</h5>
-            </div>
-            <div class="card-body p-0" id="tableOfContentsLinks">
-                </div>
-        </div>
+    <div class="app-shell">
+        <!-- ==========================================
+             DARK AMBIENT HERO SECTION
+             ========================================== -->
+        <div class="hero-dark-zone">
+            <!-- Top Navigation Bar -->
+            <div class="top-navbar">
+                <a href="#" class="brand-badge">
+                    <div class="brand-icon">
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+                    <div>
+                        <div class="brand-title">IPD3 KSH</div>
+                        <div style="font-size: 0.72rem; color: rgba(255,255,255,0.55);">KONSARN HOSPITAL</div>
+                    </div>
+                </a>
 
-        <div class="main-content-area flex-grow-1">
-            <div class="main-container glass-panel">
-  <div class="header">
-     <div class="position-absolute top-0 end-0 m-3 d-flex gap-2 flex-wrap justify-content-end">
-        <button class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 fw-bold" onclick="prepareNotifyAll()">
-            <i class="fas fa-bullhorn text-dark"></i> แจ้งเตือนทั้งระบบ
-        </button>
-        <button class="btn btn-light btn-sm shadow-sm rounded-pill px-3 fw-bold" onclick="new bootstrap.Modal(document.getElementById('supervisorSettingsModal')).show()">
-            <i class="fas fa-cog text-secondary"></i> ตั้งค่าระบบ
-        </button>
-    </div>
-
-    <h1 class="d-flex justify-content-center align-items-center flex-wrap mb-2">
-        <i class="fas fa-user-nurse app-logo-icon"></i>
-        <span class="app-logo-text">IPD3 REPORT KSH</span>
-    </h1>
-    <p class="mb-1" style="font-size: 1.25rem; font-weight: 700; color: #1e293b; font-family: 'Kanit', sans-serif;">
-        ระบบบันทึกรายงานประจำเดือน งานพยาบาลผู้ป่วยในชาย
-    </p>
-    <p class="mb-2" style="font-weight: 600; color: #475569;">
-        <i class="fas fa-map-marker-alt text-danger"></i> โรงพยาบาลคอนสาร
-    </p>
-    <div class="mt-2 badge bg-white text-dark border shadow-sm px-3 py-2 rounded-pill" id="userIdDisplay" style="font-weight: 600;"></div>
-</div>
-
-                <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+                <!-- Center Pill Navigation -->
+                <ul class="nav nav-pills-modern" id="mainTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="registry-tab" data-bs-toggle="tab" data-bs-target="#registry" type="button" role="tab">
                             <i class="fas fa-clipboard-list"></i> ทะเบียนผู้ป่วยในชาย
+                            <span class="nav-count-pill" id="nav-count-registry">0</span>
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button" role="tab">
-                            <i class="fas fa-notes-medical"></i> รายงานเหตุการณ์และหัตถการ
+                            <i class="fas fa-notes-medical"></i> เหตุการณ์และหัตถการ
+                            <span class="nav-count-pill" id="nav-count-events">0</span>
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab">
-                            <i class="fas fa-chart-line"></i> รายงานประจำเดือน
+                            <i class="fas fa-chart-pie"></i> รายงานประจำเดือน
+                            <span class="nav-count-pill" id="nav-count-reports">0/15</span>
                         </button>
                     </li>
                 </ul>
 
+                <!-- Right Controls -->
+                <div class="top-controls">
+                    <div class="live-status-chip d-none d-xl-flex">
+                        <span class="pulse-dot"></span>
+                        <span>Cloud Sync Live</span>
+                    </div>
+                    <button class="btn-orange-glow" onclick="prepareNotifyAll()">
+                        <i class="fas fa-bullhorn me-1"></i> แจ้งเตือนทั้งระบบ
+                    </button>
+                    <button class="btn-dark-glass" onclick="new bootstrap.Modal(document.getElementById('supervisorSettingsModal')).show()">
+                        <i class="fas fa-cog me-1"></i> ตั้งค่า
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Telemetry & Center Title -->
+            <div class="hero-grid">
+                <!-- Left Live Counter -->
+                <div class="hero-stat-left">
+                    <div class="hero-stat-label">ลิงก์ทะเบียนและเหตุการณ์ทั้งหมด</div>
+                    <div class="hero-big-num" id="hero-total-links">000</div>
+                    <div class="mini-bars">
+                        <span style="height: 12px;"></span>
+                        <span style="height: 22px;"></span>
+                        <span style="height: 16px;"></span>
+                        <span style="height: 26px;"></span>
+                        <span style="height: 14px;"></span>
+                        <span style="height: 20px;"></span>
+                        <span style="height: 10px;"></span>
+                        <span style="height: 24px;"></span>
+                        <span style="height: 18px;"></span>
+                        <span style="height: 12px;"></span>
+                    </div>
+                </div>
+
+                <!-- Center Profile / Department Identity -->
+                <div class="hero-center-profile">
+                    <div class="hero-avatar-ring">
+                        <div class="hero-avatar-inner">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                    </div>
+                    <h1 class="hero-main-title">IPD3 REPORT KSH</h1>
+                    <p class="hero-subtitle">
+                        ระบบบริหารจัดการและส่งรายงานประจำเดือน • งานพยาบาลผู้ป่วยในชาย โรงพยาบาลคอนสาร
+                    </p>
+                    <div class="hero-id-pill" id="userIdDisplay">
+                        <i class="fas fa-spinner fa-spin"></i> กำลังเชื่อมต่อฐานข้อมูล...
+                    </div>
+                </div>
+
+                <!-- Right Live Counter -->
+                <div class="hero-stat-right">
+                    <div class="hero-stat-label">ความคืบหน้ารายงานเดือนนี้</div>
+                    <div class="hero-big-num" id="hero-completion-pct">00%</div>
+                    <div class="mini-bars">
+                        <span style="height: 10px;"></span>
+                        <span style="height: 18px;"></span>
+                        <span style="height: 25px;"></span>
+                        <span style="height: 15px;"></span>
+                        <span style="height: 26px;"></span>
+                        <span style="height: 20px;"></span>
+                        <span style="height: 14px;"></span>
+                        <span style="height: 22px;"></span>
+                        <span style="height: 11px;"></span>
+                        <span style="height: 16px;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             FLOATING 4-COLUMN KPI BENTO STRIP
+             ========================================== -->
+        <div class="kpi-strip-wrapper">
+            <div class="row g-3">
+                <div class="col-6 col-lg-3">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('registry-tab').click()">
+                        <div>
+                            <h6 class="kpi-title">ทะเบียนผู้ป่วยในชาย</h6>
+                            <div class="kpi-sub">รายการลิงก์ที่จัดเก็บ</div>
+                        </div>
+                        <div class="kpi-bottom">
+                            <div class="kpi-icon-box" style="background: #eef6ff; color: #3b82f6;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-registry-count">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('events-tab').click()">
+                        <div>
+                            <h6 class="kpi-title">เหตุการณ์และหัตถการ</h6>
+                            <div class="kpi-sub">บันทึกประจำเดือน</div>
+                        </div>
+                        <div class="kpi-bottom">
+                            <div class="kpi-icon-box" style="background: #e6f9f3; color: #00b894;">
+                                <i class="fas fa-notes-medical"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-events-count">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('reports-tab').click()">
+                        <div>
+                            <h6 class="kpi-title">รายงานหลักที่บันทึกแล้ว</h6>
+                            <div class="kpi-sub">จากทั้งหมด 15 ตัวชี้วัด</div>
+                        </div>
+                        <div class="kpi-bottom">
+                            <div class="kpi-icon-box" style="background: #fff4ef; color: #ff6b2b;">
+                                <i class="fas fa-file-medical-alt"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-fixed-count">0/15</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('reports-tab').click()">
+                        <div>
+                            <h6 class="kpi-title">รายงานสร้างเพิ่มเติม</h6>
+                            <div class="kpi-sub">Custom Reports</div>
+                        </div>
+                        <div class="kpi-bottom">
+                            <div class="kpi-icon-box" style="background: #f3e8ff; color: #8b5cf6;">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-custom-count">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MAIN WORKSPACE BODY
+             ========================================== -->
+        <div class="workspace-body">
+            <!-- Left Sidebar TOC -->
+            <aside class="toc-sidebar d-none d-lg-block">
+                <div class="toc-header">
+                    <span><i class="fas fa-compass text-warning me-2"></i>สารบัญด่วน</span>
+                    <span class="badge bg-light text-dark border" style="font-size: 0.72rem;">Quick Jump</span>
+                </div>
+                <div id="tableOfContentsLinks"></div>
+            </aside>
+
+            <!-- Right Dynamic Tab Content -->
+            <main class="content-stage">
                 <div class="tab-content">
                     
-    <!-- แท็บที่ 1: ทะเบียนผู้ป่วยในชาย -->
-    <div class="tab-pane fade show active p-2 p-md-4" id="registry" role="tabpanel">
-        <div class="card" id="card-registry">
-            <div class="card-header">
-                <h5><span class="header-icon-wrapper"><i class="fas fa-users"></i></span> ทะเบียนผู้ป่วยในชาย</h5>
-            </div>
-            <div class="card-body">
-                <div class="row mb-3 g-2">
-                    <div class="col-md-7">
-                        <input type="url" class="form-control" id="registryLink" placeholder="ใส่ลิงค์ทะเบียนผู้ป่วย...">
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" class="form-control" id="registryButtonName" placeholder="ชื่อรายการ (เช่น มกราคม 2567)...">
-                    </div>
-                    <div class="col-md-2">
-                        <button class="btn w-100 h-100 fw-bold text-white shadow-sm" style="background: #00b894; border: none;" onclick="addRegistryLink()">
-                           <i class="fas fa-plus"></i> เพิ่ม
-                        </button>
-                     </div>
-                </div>
-                <div id="registryLinks" class="mt-4">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- แท็บที่ 2: รายงานเหตุการณ์และหัตถการ (ส่วนที่เพิ่มใหม่) -->
-    <div class="tab-pane fade p-2 p-md-4" id="events" role="tabpanel">
-        <div class="card" id="card-events">
-            <div class="card-header">
-                <h5><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #00b894, #00cec9);"><i class="fas fa-notes-medical"></i></span> รายงานเหตุการณ์และหัตถการ</h5>
-            </div>
-            <div class="card-body">
-                <div class="row mb-3 g-2">
-                    <div class="col-md-7">
-                        <input type="url" class="form-control" id="eventsLink" placeholder="ใส่ลิงค์รายงานเหตุการณ์และหัตถการ...">
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" class="form-control" id="eventsButtonName" placeholder="ชื่อรายการ (เช่น มกราคม 2567)...">
-                    </div>
-                    <div class="col-md-2">
-                        <button class="btn btn-primary w-100 h-100" onclick="addEventsLink()">
-                            <i class="fas fa-plus"></i> เพิ่ม
-                        </button>
-                    </div>
-                </div>
-                <div id="eventsLinks" class="mt-4">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- แท็บที่ 3: รายงานประจำเดือน (แท็บเดิมที่มีรายการเยอะๆ) -->
-    <div class="tab-pane fade p-2 p-md-4" id="reports" role="tabpanel">
-       <!-- ... เนื้อหาของรายงานความเสี่ยงและอื่นๆ ยังคงอยู่ตรงนี้ ... -->
-                        
-                        <div class="search-container">
-                            <div class="search-input-group">
-                                <i class="fas fa-search"></i>
-                                <input type="text" class="form-control" id="searchInput" placeholder="ค้นหาชื่อรายงาน..." onkeyup="filterReports()">
+                    <!-- แท็บที่ 1: ทะเบียนผู้ป่วยในชาย -->
+                    <div class="tab-pane fade show active" id="registry" role="tabpanel">
+                        <div class="bento-card" id="card-registry">
+                            <div class="bento-card-header">
+                                <h5 class="bento-card-title">
+                                    <span class="icon-squircle" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                                        <i class="fas fa-users"></i>
+                                    </span>
+                                    ทะเบียนผู้ป่วยในชาย
+                                </h5>
+                                <span class="status-pill-soft">คลังลิงก์ทะเบียน</span>
                             </div>
-                            <button class="btn btn-outline-secondary" id="clearSearchBtn" style="display: none; background:rgba(255,255,255,0.8);" onclick="showAllReports()">
-                                <i class="fas fa-eye"></i> แสดงรายงานทั้งหมด
-                            </button>
-                        </div>
-
-                        <h5 class="mb-4 fw-bold text-dark border-bottom pb-2 border-white"><i class="fas fa-bookmark text-primary"></i> รายงานที่กำหนดไว้ล่วงหน้า</h5>
-                        <div class="row" id="fixedReportsContainer">
-                            
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานสรุปกิจกรรมการพยาบาล">
-                                <div class="card" id="card-nursing">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'nursing', 'รายงานสรุปกิจกรรมการพยาบาล')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper"><i class="fas fa-user-nurse"></i></span> รายงานสรุปกิจกรรมการพยาบาล</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="nursing-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="nursing-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="nursing-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('nursing')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('nursing', 'รายงานสรุปกิจกรรมการพยาบาล')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="nursing-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานความเสี่ยง">
-                                <div class="card" id="card-risk">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'risk', 'รายงานความเสี่ยง')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #f39c12, #d35400);"><i class="fas fa-exclamation-triangle"></i></span> รายงานความเสี่ยง</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="risk-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="risk-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="risk-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('risk')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('risk', 'รายงานความเสี่ยง')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="risk-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)">
-                                <div class="card" id="card-refer">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'refer', 'รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #3498db, #2980b9);"><i class="fas fa-share"></i></span> รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="refer-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="refer-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="refer-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('refer')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('refer', 'รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="refer-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานแผลกดทับ">
-                                <div class="card" id="card-wound">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'wound', 'รายงานแผลกดทับ')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"><i class="fas fa-band-aid"></i></span> รายงานแผลกดทับ</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="wound-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="wound-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="wound-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('wound')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('wound', 'รายงานแผลกดทับ')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="wound-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานรายละเอียดการติดตามแผลกดทับ">
-                                <div class="card" id="card-wound-follow">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'wound-follow', 'รายละเอียดการติดตามแผลกดทับ')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #1abc9c, #16a085);"><i class="fas fa-search-plus"></i></span> รายละเอียดการติดตามแผลกดทับ</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="wound-follow-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="wound-follow-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="wound-follow-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('wound-follow')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('wound-follow', 'รายละเอียดการติดตามแผลกดทับ')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="wound-follow-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานผู้ป่วยเสียชีวิต">
-                                <div class="card" id="card-death">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'death', 'รายงานผู้ป่วยเสียชีวิต')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #2c3e50, #000000);"><i class="fas fa-heart-broken"></i></span> รายงานผู้ป่วยเสียชีวิต</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="death-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="death-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="death-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('death')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('death', 'รายงานผู้ป่วยเสียชีวิต')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="death-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานผู้ป่วย Palliative care">
-                                <div class="card" id="card-palliative">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'palliative', 'รายงานผู้ป่วย Palliative care')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #fd79a8, #e84393);"><i class="fas fa-hand-holding-heart"></i></span> รายงานผู้ป่วย Palliative care</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="palliative-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="palliative-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="palliative-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('palliative')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('palliative', 'รายงานผู้ป่วย Palliative care')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="palliative-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัด HT urgency">
-                                <div class="card" id="card-ht-urgency">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'ht-urgency', 'รายงานตัวชี้วัด HT urgency')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #e17055, #d63031);"><i class="fas fa-tachometer-alt"></i></span> รายงานตัวชี้วัด HT urgency</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="ht-urgency-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="ht-urgency-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="ht-urgency-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('ht-urgency')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('ht-urgency', 'รายงานตัวชี้วัด HT urgency')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="ht-urgency-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัด Diarrhea">
-                                <div class="card" id="card-diarrhea">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'diarrhea', 'รายงานตัวชี้วัด Diarrhea')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #00b894, #00cec9);"><i class="fas fa-notes-medical"></i></span> รายงานตัวชี้วัด Diarrhea</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="diarrhea-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="diarrhea-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="diarrhea-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('diarrhea')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('diarrhea', 'รายงานตัวชี้วัด Diarrhea')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="diarrhea-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัดผู้ป่วยกลุ่มจิตเวช">
-                                <div class="card" id="card-psych">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'psych', 'ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7);"><i class="fas fa-brain"></i></span> ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="psych-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="psych-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="psych-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('psych')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('psych', 'ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="psych-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานอุบัติการณ์">
-                                <div class="card" id="card-incident">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'incident', 'รายงานอุบัติการณ์')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e); color: #333;"><i class="fas fa-exclamation-circle"></i></span> รายงานอุบัติการณ์</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="incident-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="incident-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="incident-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('incident')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('incident', 'รายงานอุบัติการณ์')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="incident-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานปฏิเสธการรักษา">
-                                <div class="card" id="card-refuse">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'refuse', 'รายงานปฏิเสธการรักษา')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #b2bec3, #636e72);"><i class="fas fa-times-circle"></i></span> รายงานปฏิเสธการรักษา</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="refuse-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="refuse-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="refuse-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('refuse')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('refuse', 'รายงานปฏิเสธการรักษา')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="refuse-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัดผู้ป่วย Re-visit">
-                                <div class="card" id="card-revisit">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'revisit', 'ตัวชี้วัดผู้ป่วย Re-visit')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #74b9ff, #0984e3);"><i class="fas fa-redo"></i></span> ตัวชี้วัดผู้ป่วย Re-visit</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="revisit-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="revisit-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="revisit-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('revisit')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('revisit', 'ตัวชี้วัดผู้ป่วย Re-visit')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="revisit-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานสรุปความพึงพอใจผู้ใช้บริการ">
-                                <div class="card" id="card-satisfaction">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'satisfaction', 'สรุปความพึงพอใจผู้ใช้บริการ')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #ff7675, #d63031);"><i class="fas fa-smile"></i></span> สรุปความพึงพอใจผู้ใช้บริการ</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="satisfaction-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="satisfaction-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="satisfaction-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('satisfaction')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('satisfaction', 'สรุปความพึงพอใจผู้ใช้บริการ')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="satisfaction-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานสรุปความพึงพอใจผู้ใช้บริการ(รายเดือน)">
-                                <div class="card" id="card-satisfaction-monthly">
-                                    <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'satisfaction-monthly', 'สรุปความพึงพอใจฯ(รายเดือน)')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                                        <h6><span class="header-icon-wrapper" style="background: linear-gradient(135deg, #fab1a0, #e17055);"><i class="fas fa-calendar-check"></i></span> สรุปความพึงพอใจฯ(รายเดือน)</h6>
-                                    </div>
-                                    <div class="card-body d-flex flex-column justify-content-center">
-                                        <div class="mb-2 report-inputs">
-                                            <input type="url" class="form-control mb-2" id="satisfaction-monthly-link" placeholder="ลิงค์รายงาน...">
-                                            <input type="text" class="form-control mb-2" id="satisfaction-monthly-recorder" placeholder="ชื่อผู้บันทึก...">
-                                            <input type="email" class="form-control mb-2" id="satisfaction-monthly-email" placeholder="อีเมลผู้รับผิดชอบ...">
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-success btn-sm flex-grow-1" onclick="updateReport('satisfaction-monthly')"><i class="fas fa-save"></i> บันทึก</button>
-                                            <button class="btn btn-warning btn-sm" onclick="prepareNotify('satisfaction-monthly', 'สรุปความพึงพอใจผู้ใช้บริการ(รายเดือน)')"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                        </div>
-                                        <div id="satisfaction-monthly-preview" class="mt-3"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div> <hr class="my-5" style="border-top: 2px dashed rgba(255,255,255,0.5);">
-                        
-                        <h5 class="mb-4 fw-bold text-dark border-bottom pb-2 border-white"><i class="fas fa-magic text-secondary"></i> สร้างรายงานเพิ่ม</h5>
-                        <div id="customReportsContainer" class="row">
-                            </div>
-                        
-                        <div class="card mb-4" id="card-add-custom-report" style="border: 2px dashed rgba(255,255,255,0.8); background: rgba(255,255,255,0.2);">
-                            <div class="card-header bg-transparent border-bottom-0 pt-4 text-center d-block">
-                                <h5 class="w-100 justify-content-center"><i class="fas fa-plus-circle text-primary"></i> สร้างรายงานใหม่</h5>
-                            </div>
-                            <div class="card-body pt-0">
-                                <div class="row g-2 mb-3">
-                                    <div class="col-md-3">
-                                        <input type="text" class="form-control bg-white" id="customReportTitleInput" placeholder="ชื่อรายงาน...">
+                            <div class="card-body p-4">
+                                <div class="row mb-4 g-2 align-items-center">
+                                    <div class="col-md-6">
+                                        <input type="url" class="form-control form-control-modern" id="registryLink" placeholder="วางลิงก์ Google Sheet / ทะเบียนผู้ป่วย...">
                                     </div>
                                     <div class="col-md-4">
-                                        <input type="url" class="form-control bg-white" id="customReportLinkInput" placeholder="ลิงค์รายงาน URL...">
+                                        <input type="text" class="form-control form-control-modern" id="registryButtonName" placeholder="ชื่อรายการ (เช่น ตุลาคม 2569)...">
                                     </div>
                                     <div class="col-md-2">
-                                        <input type="text" class="form-control bg-white" id="customReportRecorderInput" placeholder="ชื่อผู้บันทึก...">
+                                        <button class="btn w-100 fw-bold text-white shadow-sm" style="background: var(--accent-teal); border-radius: 12px; height: 44px;" onclick="addRegistryLink()">
+                                            <i class="fas fa-plus me-1"></i> เพิ่มรายการ
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="registryLinks"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- แท็บที่ 2: รายงานเหตุการณ์และหัตถการ -->
+                    <div class="tab-pane fade" id="events" role="tabpanel">
+                        <div class="bento-card" id="card-events">
+                            <div class="bento-card-header">
+                                <h5 class="bento-card-title">
+                                    <span class="icon-squircle" style="background: linear-gradient(135deg, #00b894, #009975);">
+                                        <i class="fas fa-notes-medical"></i>
+                                    </span>
+                                    รายงานเหตุการณ์และหัตถการ
+                                </h5>
+                                <span class="status-pill-soft">เรียงลำดับล่าสุดอัตโนมัติ</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="row mb-4 g-2 align-items-center">
+                                    <div class="col-md-6">
+                                        <input type="url" class="form-control form-control-modern" id="eventsLink" placeholder="วางลิงก์รายงานเหตุการณ์และหัตถการ...">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control form-control-modern" id="eventsButtonName" placeholder="ชื่อรายการ (เช่น พฤศจิกายน 2569)...">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-primary w-100 fw-bold shadow-sm" style="border-radius: 12px; height: 44px;" onclick="addEventsLink()">
+                                            <i class="fas fa-plus me-1"></i> เพิ่มรายการ
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="eventsLinks"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- แท็บที่ 3: รายงานประจำเดือน -->
+                    <div class="tab-pane fade" id="reports" role="tabpanel">
+                        
+                        <!-- Search & Gauge Summary Row -->
+                        <div class="row g-3 mb-4 align-items-stretch">
+                            <div class="col-lg-8">
+                                <div class="search-bar-bento h-100 mb-0">
+                                    <div class="search-input-wrap">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" class="form-control" id="searchInput" placeholder="ค้นหาชื่อรายงานตัวชี้วัด หรือชื่อรายงานที่สร้างเพิ่ม..." onkeyup="filterReports()">
+                                    </div>
+                                    <button class="btn btn-dark rounded-pill px-4" id="clearSearchBtn" style="display: none; height: 44px;" onclick="showAllReports()">
+                                        <i class="fas fa-eye me-1"></i> แสดงทั้งหมด
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Mini Radial Progress Gauge (Inspired by bottom center widget in image) -->
+                            <div class="col-lg-4">
+                                <div class="bento-card p-3 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <div class="fw-bold font-kanit" style="font-size: 0.95rem;">สถานะความพร้อมส่งรายงาน</div>
+                                        <div class="text-muted" style="font-size: 0.8rem;" id="gauge-subtext">บันทึกแล้ว 0 จาก 15 รายการหลัก</div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="font-mono-num fw-bold fs-4 text-dark" id="gauge-percent-text">0%</span>
+                                        <span class="badge rounded-pill" style="background: #fff4ef; color: var(--accent-orange);">Live</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="fw-bold mb-0"><i class="fas fa-bookmark text-warning me-2"></i>รายงานตัวชี้วัดที่กำหนดไว้ล่วงหน้า (15 รายการ)</h5>
+                        </div>
+
+                        <div class="row" id="fixedReportsContainer">
+                            
+                            <!-- 1. รายงานสรุปกิจกรรมการพยาบาล -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานสรุปกิจกรรมการพยาบาล">
+                                <div class="bento-card" id="card-nursing">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'nursing', 'รายงานสรุปกิจกรรมการพยาบาล')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #4a90e2, #8e44ad);"><i class="fas fa-user-nurse"></i></span> รายงานสรุปกิจกรรมการพยาบาล</h6>
+                                        <span class="status-pill-soft" id="badge-nursing">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="nursing-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="nursing-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="nursing-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('nursing')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('nursing', 'รายงานสรุปกิจกรรมการพยาบาล')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="nursing-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. รายงานความเสี่ยง -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานความเสี่ยง">
+                                <div class="bento-card" id="card-risk">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'risk', 'รายงานความเสี่ยง')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #f39c12, #d35400);"><i class="fas fa-exclamation-triangle"></i></span> รายงานความเสี่ยง</h6>
+                                        <span class="status-pill-soft" id="badge-risk">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="risk-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="risk-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="risk-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('risk')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('risk', 'รายงานความเสี่ยง')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="risk-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer) -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)">
+                                <div class="bento-card" id="card-refer">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'refer', 'รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #3498db, #2980b9);"><i class="fas fa-share"></i></span> รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)</h6>
+                                        <span class="status-pill-soft" id="badge-refer">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="refer-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="refer-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="refer-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('refer')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('refer', 'รายงานผู้ป่วยที่ได้รับการส่งต่อ (Refer)')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="refer-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. รายงานแผลกดทับ -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานแผลกดทับ">
+                                <div class="bento-card" id="card-wound">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'wound', 'รายงานแผลกดทับ')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"><i class="fas fa-band-aid"></i></span> รายงานแผลกดทับ</h6>
+                                        <span class="status-pill-soft" id="badge-wound">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="wound-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="wound-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="wound-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('wound')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('wound', 'รายงานแผลกดทับ')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="wound-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5. รายละเอียดการติดตามแผลกดทับ -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานรายละเอียดการติดตามแผลกดทับ">
+                                <div class="bento-card" id="card-wound-follow">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'wound-follow', 'รายละเอียดการติดตามแผลกดทับ')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #1abc9c, #16a085);"><i class="fas fa-search-plus"></i></span> รายละเอียดการติดตามแผลกดทับ</h6>
+                                        <span class="status-pill-soft" id="badge-wound-follow">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="wound-follow-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="wound-follow-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="wound-follow-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('wound-follow')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('wound-follow', 'รายละเอียดการติดตามแผลกดทับ')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="wound-follow-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 6. รายงานผู้ป่วยเสียชีวิต -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานผู้ป่วยเสียชีวิต">
+                                <div class="bento-card" id="card-death">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'death', 'รายงานผู้ป่วยเสียชีวิต')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #2c3e50, #000000);"><i class="fas fa-heart-broken"></i></span> รายงานผู้ป่วยเสียชีวิต</h6>
+                                        <span class="status-pill-soft" id="badge-death">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="death-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="death-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="death-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('death')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('death', 'รายงานผู้ป่วยเสียชีวิต')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="death-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 7. รายงานผู้ป่วย Palliative care -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานผู้ป่วย Palliative care">
+                                <div class="bento-card" id="card-palliative">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'palliative', 'รายงานผู้ป่วย Palliative care')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #fd79a8, #e84393);"><i class="fas fa-hand-holding-heart"></i></span> รายงานผู้ป่วย Palliative care</h6>
+                                        <span class="status-pill-soft" id="badge-palliative">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="palliative-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="palliative-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="palliative-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('palliative')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('palliative', 'รายงานผู้ป่วย Palliative care')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="palliative-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 8. รายงานตัวชี้วัด HT urgency -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัด HT urgency">
+                                <div class="bento-card" id="card-ht-urgency">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'ht-urgency', 'รายงานตัวชี้วัด HT urgency')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #e17055, #d63031);"><i class="fas fa-tachometer-alt"></i></span> รายงานตัวชี้วัด HT urgency</h6>
+                                        <span class="status-pill-soft" id="badge-ht-urgency">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="ht-urgency-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="ht-urgency-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="ht-urgency-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('ht-urgency')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('ht-urgency', 'รายงานตัวชี้วัด HT urgency')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="ht-urgency-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 9. รายงานตัวชี้วัด Diarrhea -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัด Diarrhea">
+                                <div class="bento-card" id="card-diarrhea">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'diarrhea', 'รายงานตัวชี้วัด Diarrhea')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #00b894, #00cec9);"><i class="fas fa-notes-medical"></i></span> รายงานตัวชี้วัด Diarrhea</h6>
+                                        <span class="status-pill-soft" id="badge-diarrhea">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="diarrhea-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="diarrhea-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="diarrhea-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('diarrhea')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('diarrhea', 'รายงานตัวชี้วัด Diarrhea')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="diarrhea-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 10. ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัดผู้ป่วยกลุ่มจิตเวช">
+                                <div class="bento-card" id="card-psych">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'psych', 'ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7);"><i class="fas fa-brain"></i></span> ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช</h6>
+                                        <span class="status-pill-soft" id="badge-psych">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="psych-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="psych-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="psych-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('psych')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('psych', 'ตัวชี้วัดผู้ป่วยกลุ่มจิตเวช')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="psych-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 11. รายงานอุบัติการณ์ -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานอุบัติการณ์">
+                                <div class="bento-card" id="card-incident">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'incident', 'รายงานอุบัติการณ์')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i class="fas fa-exclamation-circle"></i></span> รายงานอุบัติการณ์</h6>
+                                        <span class="status-pill-soft" id="badge-incident">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="incident-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="incident-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="incident-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('incident')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('incident', 'รายงานอุบัติการณ์')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="incident-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 12. รายงานปฏิเสธการรักษา -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานปฏิเสธการรักษา">
+                                <div class="bento-card" id="card-refuse">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'refuse', 'รายงานปฏิเสธการรักษา')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #64748b, #475569);"><i class="fas fa-times-circle"></i></span> รายงานปฏิเสธการรักษา</h6>
+                                        <span class="status-pill-soft" id="badge-refuse">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="refuse-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="refuse-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="refuse-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('refuse')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('refuse', 'รายงานปฏิเสธการรักษา')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="refuse-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 13. ตัวชี้วัดผู้ป่วย Re-visit -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานตัวชี้วัดผู้ป่วย Re-visit">
+                                <div class="bento-card" id="card-revisit">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'revisit', 'ตัวชี้วัดผู้ป่วย Re-visit')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #74b9ff, #0984e3);"><i class="fas fa-redo"></i></span> ตัวชี้วัดผู้ป่วย Re-visit</h6>
+                                        <span class="status-pill-soft" id="badge-revisit">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="revisit-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="revisit-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="revisit-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('revisit')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('revisit', 'ตัวชี้วัดผู้ป่วย Re-visit')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="revisit-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 14. สรุปความพึงพอใจผู้ใช้บริการ -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานสรุปความพึงพอใจผู้ใช้บริการ">
+                                <div class="bento-card" id="card-satisfaction">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'satisfaction', 'สรุปความพึงพอใจผู้ใช้บริการ')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #ff7675, #d63031);"><i class="fas fa-smile"></i></span> สรุปความพึงพอใจผู้ใช้บริการ</h6>
+                                        <span class="status-pill-soft" id="badge-satisfaction">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="satisfaction-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="satisfaction-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="satisfaction-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('satisfaction')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('satisfaction', 'สรุปความพึงพอใจผู้ใช้บริการ')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="satisfaction-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 15. สรุปความพึงพอใจฯ(รายเดือน) -->
+                            <div class="col-lg-6 col-md-12 mb-4 report-grid-item" data-title="รายงานสรุปความพึงพอใจผู้ใช้บริการ(รายเดือน)">
+                                <div class="bento-card" id="card-satisfaction-monthly">
+                                    <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'satisfaction-monthly', 'สรุปความพึงพอใจฯ(รายเดือน)')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                                        <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #fab1a0, #e17055);"><i class="fas fa-calendar-check"></i></span> สรุปความพึงพอใจฯ (รายเดือน)</h6>
+                                        <span class="status-pill-soft" id="badge-satisfaction-monthly">รอดำเนินการ</span>
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                        <div class="mb-2 report-inputs">
+                                            <input type="url" class="form-control form-control-modern mb-2" id="satisfaction-monthly-link" placeholder="ลิงค์รายงาน...">
+                                            <input type="text" class="form-control form-control-modern mb-2" id="satisfaction-monthly-recorder" placeholder="ชื่อผู้บันทึก...">
+                                            <input type="email" class="form-control form-control-modern mb-2" id="satisfaction-monthly-email" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success btn-sm flex-grow-1 rounded-pill py-2 fw-bold" onclick="updateReport('satisfaction-monthly')"><i class="fas fa-save me-1"></i> บันทึก</button>
+                                            <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold" onclick="prepareNotify('satisfaction-monthly', 'สรุปความพึงพอใจผู้ใช้บริการ(รายเดือน)')"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                        </div>
+                                        <div id="satisfaction-monthly-preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4" style="border-top: 1px solid #e5e7eb;">
+
+                        <h5 class="fw-bold mb-3"><i class="fas fa-magic text-primary me-2"></i>รายงานที่สร้างเพิ่มเติม</h5>
+                        <div id="customReportsContainer" class="row"></div>
+
+                        <!-- Create Custom Report Bento Box -->
+                        <div class="bento-card mb-4" id="card-add-custom-report" style="border: 2px dashed #cbd5e1; background: #ffffff;">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-center mb-3"><i class="fas fa-plus-circle text-primary me-1"></i> เพิ่มรายงานใหม่เข้าระบบ</h5>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control form-control-modern" id="customReportTitleInput" placeholder="ชื่อรายงาน...">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="url" class="form-control form-control-modern" id="customReportLinkInput" placeholder="ลิงค์รายงาน URL...">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="text" class="form-control form-control-modern" id="customReportRecorderInput" placeholder="ชื่อผู้บันทึก...">
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="email" class="form-control bg-white" id="customReportEmailInput" placeholder="อีเมลผู้รับผิดชอบ...">
+                                        <input type="email" class="form-control form-control-modern" id="customReportEmailInput" placeholder="อีเมลผู้รับผิดชอบ...">
                                     </div>
                                 </div>
                                 <div class="d-flex gap-2 justify-content-center">
-                                    <button class="btn btn-primary px-5" id="addCustomReportButton" onclick="addCustomReport()">
-                                        <i class="fas fa-plus"></i> บันทึก
+                                    <button class="btn btn-primary px-5 rounded-pill fw-bold shadow-sm" id="addCustomReportButton" onclick="addCustomReport()">
+                                        <i class="fas fa-plus me-1"></i> บันทึกรายงานใหม่
                                     </button>
-                                    <button class="btn btn-secondary px-4 d-none" id="cancelEditCustomReportButton" onclick="cancelEditCustomReport()">
-                                        <i class="fas fa-times"></i> ยกเลิก
+                                    <button class="btn btn-secondary px-4 rounded-pill d-none" id="cancelEditCustomReportButton" onclick="cancelEditCustomReport()">
+                                        <i class="fas fa-times me-1"></i> ยกเลิก
                                     </button>
                                 </div>
                             </div>
@@ -926,33 +1449,36 @@
 
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     </div>
 
+    <!-- ==========================================
+         MODALS (Preserved 100%)
+         ========================================== -->
     <div class="modal fade" id="supervisorSettingsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-panel" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px;">
+            <div class="modal-content modal-content-modern">
                 <div class="modal-header border-bottom-0 pt-4 pb-0">
-                    <h5 class="modal-title fw-bold text-primary w-100 text-center">
-                        <i class="fas fa-user-tie fs-3 mb-2 d-block"></i> ตั้งค่าข้อมูลผู้บังคับบัญชา
+                    <h5 class="modal-title fw-bold text-dark w-100 text-center">
+                        <i class="fas fa-user-tie fs-2 mb-2 d-block text-primary"></i> ตั้งค่าข้อมูลผู้บังคับบัญชา
                     </h5>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body text-center py-4 px-4">
                     <p class="text-muted mb-4">กำหนดชื่อและอีเมลของผู้บังคับบัญชา เพื่อใช้สำหรับการส่งรายงานเป็นประจำ</p>
                     <div class="text-start mb-3">
-                        <label class="form-label fw-bold text-dark"><i class="fas fa-signature"></i> ชื่อ - นามสกุล หรือ ตำแหน่ง</label>
-                        <input type="text" class="form-control" id="settingSupName" placeholder="เช่น หัวหน้าตึก, พี่พยาบาลเวร...">
+                        <label class="form-label fw-bold text-dark"><i class="fas fa-signature me-1"></i> ชื่อ - นามสกุล หรือ ตำแหน่ง</label>
+                        <input type="text" class="form-control form-control-modern" id="settingSupName" placeholder="เช่น หัวหน้าตึก, พี่พยาบาลเวร...">
                     </div>
                     <div class="text-start">
-                        <label class="form-label fw-bold text-dark"><i class="fas fa-envelope"></i> Email ผู้รับรายงาน</label>
-                        <input type="email" class="form-control" id="settingSupEmail" placeholder="เช่น boss@hospital.com">
+                        <label class="form-label fw-bold text-dark"><i class="fas fa-envelope me-1"></i> Email ผู้รับรายงาน</label>
+                        <input type="email" class="form-control form-control-modern" id="settingSupEmail" placeholder="เช่น boss@hospital.com">
                     </div>
                 </div>
                 <div class="modal-footer border-top-0 justify-content-center pb-4">
-                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
-                    <button type="button" class="btn btn-primary px-5 rounded-pill shadow-sm" onclick="saveSupervisorSettings()">บันทึกข้อมูล</button>
+                    <button type="button" class="btn btn-light px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-primary px-5 rounded-pill shadow-sm fw-bold" onclick="saveSupervisorSettings()">บันทึกข้อมูล</button>
                 </div>
             </div>
         </div>
@@ -960,23 +1486,23 @@
 
     <div class="modal fade" id="confirmSendReportModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-panel" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px;">
+            <div class="modal-content modal-content-modern">
                 <div class="modal-header border-bottom-0 pt-4 pb-0">
                     <h5 class="modal-title fw-bold text-info w-100 text-center">
-                        <i class="fas fa-paper-plane fs-3 mb-2 d-block"></i> ยืนยันการส่งรายงาน
+                        <i class="fas fa-paper-plane fs-2 mb-2 d-block"></i> ยืนยันการส่งรายงาน
                     </h5>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body text-center py-4 px-4">
                     <p class="mb-2 fs-5">ยืนยันส่ง <strong><span id="confirmSendReportName" class="text-primary"></span></strong></p>
                     <p class="mb-4">ไปยัง Email: <strong><span id="confirmSendEmailText" class="text-danger"></span></strong></p>
-                    <div class="alert alert-light border text-start" style="font-size: 0.9rem;">
-                        <i class="fas fa-info-circle text-info"></i> ระบบจะทำการส่งอีเมลแจ้งหัวหน้าของท่านทันที
+                    <div class="alert alert-light border text-start rounded-3" style="font-size: 0.9rem;">
+                        <i class="fas fa-info-circle text-info me-1"></i> ระบบจะทำการส่งอีเมลแจ้งหัวหน้าของท่านทันที
                     </div>
                 </div>
                 <div class="modal-footer border-top-0 justify-content-center pb-4">
-                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
-                    <button type="button" class="btn btn-info text-white px-5 rounded-pill shadow-sm" onclick="confirmSendReport()"><i class="fas fa-paper-plane"></i> ส่งรายงาน</button>
+                    <button type="button" class="btn btn-light px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-info text-white px-5 rounded-pill shadow-sm fw-bold" onclick="confirmSendReport()"><i class="fas fa-paper-plane me-1"></i> ส่งรายงาน</button>
                 </div>
             </div>
         </div>
@@ -984,10 +1510,10 @@
 
     <div class="modal fade" id="confirmNotifyModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-panel" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px;">
+            <div class="modal-content modal-content-modern">
                 <div class="modal-header border-bottom-0 pt-4 pb-0">
-                    <h5 class="modal-title fw-bold text-warning w-100 text-center" style="color: #d35400 !important;">
-                        <i class="fas fa-bell fs-3 mb-2 d-block"></i> ยืนยันการส่งแจ้งเตือน
+                    <h5 class="modal-title fw-bold w-100 text-center" style="color: #d35400;">
+                        <i class="fas fa-bell fs-2 mb-2 d-block text-warning"></i> ยืนยันการส่งแจ้งเตือน
                     </h5>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -997,8 +1523,8 @@
                     <p class="mb-2 text-primary fw-bold" id="confirmNotifyReportName"></p>
                 </div>
                 <div class="modal-footer border-top-0 justify-content-center pb-4">
-                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
-                    <button type="button" class="btn btn-warning fw-bold px-5 rounded-pill shadow-sm" onclick="confirmNotify()"><i class="fas fa-paper-plane"></i> ส่งแจ้งเตือน</button>
+                    <button type="button" class="btn btn-light px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-warning fw-bold px-5 rounded-pill shadow-sm" onclick="confirmNotify()"><i class="fas fa-paper-plane me-1"></i> ส่งแจ้งเตือน</button>
                 </div>
             </div>
         </div>
@@ -1006,10 +1532,10 @@
 
     <div class="modal fade" id="manualNotifyAllModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-panel" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px;">
+            <div class="modal-content modal-content-modern">
                 <div class="modal-header border-bottom-0 pt-4 pb-0">
                     <h5 class="modal-title fw-bold w-100 text-center" style="color: #d35400;">
-                        <i class="fas fa-bullhorn fs-3 mb-2 d-block text-warning"></i> แจ้งเตือนทั้งระบบ
+                        <i class="fas fa-bullhorn fs-2 mb-2 d-block text-warning"></i> แจ้งเตือนทั้งระบบ
                     </h5>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -1018,19 +1544,19 @@
                     <p class="text-muted" style="font-size: 0.9rem;">ระบบจะรวบรวมรายงานแยกตามบุคคล และส่งอีเมลแจ้งเตือนให้แต่ละคนพร้อมแนบลิงก์ให้โดยอัตโนมัติ</p>
                 </div>
                 <div class="modal-footer border-top-0 justify-content-center pb-4">
-                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
-                    <button type="button" class="btn btn-warning px-4 rounded-pill shadow-sm fw-bold" onclick="executeNotifyAll()"><i class="fas fa-paper-plane"></i> ส่งแจ้งเตือนทั้งหมด</button>
+                    <button type="button" class="btn btn-light px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-warning px-4 rounded-pill shadow-sm fw-bold" onclick="executeNotifyAll()"><i class="fas fa-paper-plane me-1"></i> ส่งแจ้งเตือนทั้งหมด</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="modal fade" id="autoNotifyModal" tabindex="-1" aria-labelledby="autoNotifyModalLabel" aria-hidden="true">
+    <div class="modal fade" id="autoNotifyModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-panel" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px; border: 2px solid var(--primary-color);">
+            <div class="modal-content modal-content-modern" style="border: 2px solid var(--accent-orange);">
                 <div class="modal-header border-bottom-0 pt-4 pb-0">
-                    <h5 class="modal-title fw-bold text-primary w-100 text-center" id="autoNotifyModalLabel">
-                        <i class="fas fa-bullhorn fs-3 mb-2 d-block text-warning"></i> รอบแจ้งเตือนอัพเดทรายงาน
+                    <h5 class="modal-title fw-bold text-dark w-100 text-center">
+                        <i class="fas fa-bullhorn fs-2 mb-2 d-block text-warning"></i> รอบแจ้งเตือนอัพเดทรายงาน
                     </h5>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -1039,29 +1565,29 @@
                     <p class="text-muted">ระบบพร้อมส่งอีเมลแจ้งเตือนไปยังผู้รับผิดชอบรายงานทุกคน เพื่อขอให้อัพเดทข้อมูลประจำรอบครับ</p>
                 </div>
                 <div class="modal-footer border-top-0 justify-content-center pb-4">
-                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">ปิดไว้ก่อน</button>
-                    <button type="button" class="btn btn-warning px-4 rounded-pill shadow-sm fw-bold" onclick="sendBatchEmails()"><i class="fas fa-paper-plane"></i> ส่งอีเมลแจ้งเตือนทั้งหมด</button>
+                    <button type="button" class="btn btn-light px-4 rounded-pill" data-bs-dismiss="modal">ปิดไว้ก่อน</button>
+                    <button type="button" class="btn btn-warning px-4 rounded-pill shadow-sm fw-bold" onclick="sendBatchEmails()"><i class="fas fa-paper-plane me-1"></i> ส่งอีเมลแจ้งเตือนทั้งหมด</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="modal fade" id="updateConfirmModal" tabindex="-1" aria-labelledby="updateConfirmModalLabel" aria-hidden="true">
+    <div class="modal fade" id="updateConfirmModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-panel" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div class="modal-content modal-content-modern">
                 <div class="modal-header border-bottom-0 pt-4 pb-0">
-                    <h5 class="modal-title fw-bold text-primary w-100 text-center" id="updateConfirmModalLabel">
-                        <i class="fas fa-sync-alt fs-4 mb-2 d-block"></i> ยืนยันการอัพเดทรายงาน
+                    <h5 class="modal-title fw-bold text-primary w-100 text-center">
+                        <i class="fas fa-sync-alt fs-3 mb-2 d-block"></i> ยืนยันการอัพเดทรายงาน
                     </h5>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body text-center py-4">
-                    <h4 id="updateModalTime" class="mb-2 fw-bold" style="color: #2c3e50;"></h4>
+                    <h4 id="updateModalTime" class="mb-2 fw-bold text-dark"></h4>
                     <p id="updateModalDate" class="text-muted mb-0 fs-5"></p>
                 </div>
                 <div class="modal-footer border-top-0 justify-content-center pb-4">
-                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
-                    <button type="button" class="btn btn-primary px-5 rounded-pill shadow-sm" id="btnConfirmUpdate">ยืนยัน</button>
+                    <button type="button" class="btn btn-light px-4 rounded-pill" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-primary px-5 rounded-pill shadow-sm fw-bold" id="btnConfirmUpdate">ยืนยัน</button>
                 </div>
             </div>
         </div>
@@ -1073,20 +1599,19 @@
 
     <div id="hoverPreviewBox">
         <header>
-            <i class="fas fa-eye"></i> <span id="hp-title">Preview</span>
+            <i class="fas fa-eye text-warning"></i> <span id="hp-title">Preview</span>
         </header>
-        <div style="position:relative; flex-grow:1;">
-            <div style="position:absolute; inset:0; display:flex; justify-content:center; align-items:center; color:#888; z-index:-1;">
+        <div style="position:relative; flex-grow:1; background: #fff;">
+            <div style="position:absolute; inset:0; display:flex; justify-content:center; align-items:center; color:#888; z-index:0;">
                 <i class="fas fa-spinner fa-spin me-2"></i> กำลังโหลดตัวอย่าง...
             </div>
-            <iframe id="hp-iframe" src=""></iframe>
+            <iframe id="hp-iframe" src="" style="position:relative; z-index:1;"></iframe>
         </div>
     </div>
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
        (function(){
-          // นำ Public Key มาใส่แทนข้อความด้านล่างนี้
           emailjs.init("s_NthhZAulL_00uMF");
        })();
     </script>
@@ -1114,7 +1639,7 @@
         const initialAuthToken = null;
 
         let registryLinksData = [];
-        let eventsLinksData = []; // เพิ่มตัวแปรสำหรับรายงานเหตุการณ์
+        let eventsLinksData = [];
         let fixedReportsData = {}; 
         let customReportsData = []; 
         let supervisorData = { name: '', email: '' };
@@ -1123,6 +1648,33 @@
         let updateModalInstance = null;
         let currentReportToSend = null;
         let currentNotifyToSend = null;
+
+        // Helper: Update Live Dashboard KPIs & Hero Counters
+        function updateDashboardMetrics() {
+            const regCount = registryLinksData.length;
+            const evtCount = eventsLinksData.length;
+            const fixedCount = Object.keys(fixedReportsData).length;
+            const customCount = customReportsData.length;
+            const totalLinks = regCount + evtCount;
+            const pct = Math.round((fixedCount / 15) * 100);
+
+            document.getElementById('kpi-registry-count').innerText = regCount;
+            document.getElementById('kpi-events-count').innerText = evtCount;
+            document.getElementById('kpi-fixed-count').innerText = `${fixedCount}/15`;
+            document.getElementById('kpi-custom-count').innerText = customCount;
+
+            document.getElementById('nav-count-registry').innerText = regCount;
+            document.getElementById('nav-count-events').innerText = evtCount;
+            document.getElementById('nav-count-reports').innerText = `${fixedCount}/15`;
+
+            document.getElementById('hero-total-links').innerText = String(totalLinks).padStart(3, '0');
+            document.getElementById('hero-completion-pct').innerText = `${String(pct).padStart(2, '0')}%`;
+
+            const gaugePctText = document.getElementById('gauge-percent-text');
+            const gaugeSub = document.getElementById('gauge-subtext');
+            if (gaugePctText) gaugePctText.innerText = `${pct}%`;
+            if (gaugeSub) gaugeSub.innerText = `บันทึกแล้ว ${fixedCount} จาก 15 รายการหลัก`;
+        }
 
         document.addEventListener('DOMContentLoaded', async () => {
             try {
@@ -1137,7 +1689,7 @@
                 }
 
                 onAuthStateChanged(auth, (user) => {
-                    document.getElementById('userIdDisplay').innerHTML = `<i class="fas fa-id-badge"></i> ID: ${FIXED_USER_ID}`;
+                    document.getElementById('userIdDisplay').innerHTML = `<i class="fas fa-id-badge text-warning"></i> ID: ${FIXED_USER_ID}`;
                     loadData();
                 });
 
@@ -1195,15 +1747,16 @@
                 snapshot.forEach(doc => registryLinksData.push({ id: doc.id, ...doc.data() }));
                 renderRegistryLinks();
                 renderTableOfContents();
+                updateDashboardMetrics();
             });
 
-            // โหลดข้อมูล รายงานเหตุการณ์และหัตถการ
             const eventsColRef = collection(db, `artifacts/${appId}/public/data/users/${FIXED_USER_ID}/eventsLinks`);
             onSnapshot(eventsColRef, (snapshot) => {
                 eventsLinksData = [];
                 snapshot.forEach(doc => eventsLinksData.push({ id: doc.id, ...doc.data() }));
                 renderEventsLinks();
                 renderTableOfContents();
+                updateDashboardMetrics();
             });
 
             const fixedReportsColRef = collection(db, `artifacts/${appId}/public/data/users/${FIXED_USER_ID}/fixedReports`);
@@ -1212,6 +1765,7 @@
                 snapshot.forEach(doc => fixedReportsData[doc.id] = doc.data());
                 renderAllFixedReportPreviews();
                 renderTableOfContents();
+                updateDashboardMetrics();
             });
 
             const customReportsColRef = collection(db, `artifacts/${appId}/public/data/users/${FIXED_USER_ID}/customReports`);
@@ -1220,6 +1774,7 @@
                 snapshot.forEach(doc => customReportsData.push({ id: doc.id, ...doc.data() }));
                 renderCustomReports();
                 renderTableOfContents();
+                updateDashboardMetrics();
             });
         }
 
@@ -1395,12 +1950,12 @@
             const targetCard = document.getElementById(cardId);
             if (targetCard) {
                 targetCard.closest('.report-grid-item').style.display = 'block';
-                document.getElementById('clearSearchBtn').style.display = 'flex';
+                document.getElementById('clearSearchBtn').style.display = 'inline-flex';
                 setTimeout(() => { targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200);
             }
 
             document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active-toc'));
-            const activeLink = document.querySelector(`.toc-link[onclick="isolateReport('${cardId}')"]`);
+            const activeLink = document.querySelector(`.toc-link[data-target="${cardId}"]`);
             if(activeLink) activeLink.classList.add('active-toc');
         }
 
@@ -1414,7 +1969,7 @@
                 return;
             }
 
-            clearBtn.style.display = 'flex';
+            clearBtn.style.display = 'inline-flex';
             document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active-toc'));
 
             allItems.forEach(item => {
@@ -1475,19 +2030,26 @@
                 return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
             });
 
+            if (registryLinksData.length === 0) {
+                container.innerHTML = `<div class="text-center text-muted py-4">ยังไม่มีรายการทะเบียนผู้ป่วยในระบบ</div>`;
+                return;
+            }
+
             registryLinksData.forEach(link => {
                 const div = document.createElement('div');
-                div.className = 'link-item d-flex justify-content-between align-items-center flex-wrap';
+                div.className = 'link-row-item';
                 div.innerHTML = `
-                    <div class="mb-2 mb-md-0 d-flex align-items-center gap-3">
-                        <a href="${link.url}" target="_blank" class="btn btn-primary px-4 fw-bold">
-                            <i class="fas fa-external-link-alt me-2"></i> ${link.name}
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <a href="${link.url}" target="_blank" class="btn btn-dark rounded-pill px-4 fw-bold shadow-sm">
+                            <i class="fas fa-external-link-alt me-2 text-warning"></i> ${link.name}
                         </a>
-                        <small class="text-muted"><i class="far fa-clock"></i> ${link.timestamp.split(' ')[0]}</small>
+                        <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+                            <i class="far fa-clock me-1"></i> ${link.timestamp.split(' ')[0]}
+                        </span>
                     </div>
-                    <div class="btn-group shadow-sm">
-                        <button class="btn btn-light border" onclick="previewLink('${link.url}', '${link.name}')"><i class="fas fa-eye text-info"></i></button>
-                        <button class="btn btn-light border" onclick="deleteRegistryLink('${link.id}')"><i class="fas fa-trash text-danger"></i></button>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light border rounded-pill px-3" onclick="previewLink('${link.url}', '${link.name}')" title="เปิดหน้าต่างใหม่"><i class="fas fa-eye text-primary"></i></button>
+                        <button class="btn btn-light border rounded-pill px-3" onclick="deleteRegistryLink('${link.id}')" title="ลบรายการ"><i class="fas fa-trash text-danger"></i></button>
                     </div>
                 `;
                 container.appendChild(div);
@@ -1501,7 +2063,6 @@
             }
         }
 
-        // ฟังก์ชันของรายงานเหตุการณ์และหัตถการ (Events)
         window.addEventsLink = async function() {
             const link = document.getElementById('eventsLink').value;
             const name = document.getElementById('eventsButtonName').value;
@@ -1518,66 +2079,66 @@
             } catch (e) { showNotification(`ข้อผิดพลาด: ${e.message}`, 'danger'); }
         }
 
- window.renderEventsLinks = function() {
-    const container = document.getElementById('eventsLinks');
-    if(!container) return;
-    container.innerHTML = '';
-    
-    // แก้ไขฟังก์ชัน sort ตรงนี้ครับ เพื่อแปลงข้อความ timestamp ให้เป็นวันที่จริงก่อนเทียบ
-    eventsLinksData.sort((a, b) => {
-        // ฟังก์ชันช่วยแปลงข้อความวันที่เช่น "4/9/2569 09:04:40" หรือ "ว/ด/ป ชั่วโมง:นาที" ให้เป็น Date object
-        const parseTimestamp = (ts) => {
-            if (!ts) return new Date(0);
-            // ถ้ามีรูปแบบ วัน/เดือน/ปี ชั่วโมง:นาที:วินาที
-            try {
-                const parts = ts.split(' ');
-                const dateParts = parts[0].split('/');
-                if (dateParts.length === 3) {
-                    let day = parseInt(dateParts[0], 10);
-                    let month = parseInt(dateParts[1], 10) - 1; // เดือนใน JS เริ่มจาก 0
-                    let year = parseInt(dateParts[2], 10);
-                    if (year > 2500) year -= 543; // แปลง พ.ศ. เป็น ค.ศ.
-                    
-                    let hour = 0, minute = 0, second = 0;
-                    if (parts[1]) {
-                        const timeParts = parts[1].split(':');
-                        hour = parseInt(timeParts[0], 10) || 0;
-                        minute = parseInt(timeParts[1], 10) || 0;
-                        second = parseInt(timeParts[2], 10) || 0;
+        window.renderEventsLinks = function() {
+            const container = document.getElementById('eventsLinks');
+            if(!container) return;
+            container.innerHTML = '';
+            
+            eventsLinksData.sort((a, b) => {
+                const parseTimestamp = (ts) => {
+                    if (!ts) return new Date(0);
+                    try {
+                        const parts = ts.split(' ');
+                        const dateParts = parts[0].split('/');
+                        if (dateParts.length === 3) {
+                            let day = parseInt(dateParts[0], 10);
+                            let month = parseInt(dateParts[1], 10) - 1;
+                            let year = parseInt(dateParts[2], 10);
+                            if (year > 2500) year -= 543;
+                            
+                            let hour = 0, minute = 0, second = 0;
+                            if (parts[1]) {
+                                const timeParts = parts[1].split(':');
+                                hour = parseInt(timeParts[0], 10) || 0;
+                                minute = parseInt(timeParts[1], 10) || 0;
+                                second = parseInt(timeParts[2], 10) || 0;
+                            }
+                            return new Date(year, month, day, hour, minute, second);
+                        }
+                    } catch (e) {
+                        console.error("Parse timestamp error:", e);
                     }
-                    return new Date(year, month, day, hour, minute, second);
-                }
-            } catch (e) {
-                console.error("Parse timestamp error:", e);
+                    return new Date(ts);
+                };
+
+                return parseTimestamp(b.timestamp).getTime() - parseTimestamp(a.timestamp).getTime();
+            });
+
+            if (eventsLinksData.length === 0) {
+                container.innerHTML = `<div class="text-center text-muted py-4">ยังไม่มีรายการเหตุการณ์และหัตถการในระบบ</div>`;
+                return;
             }
-            return new Date(ts);
-        };
 
-        const timeA = parseTimestamp(a.timestamp).getTime();
-        const timeB = parseTimestamp(b.timestamp).getTime();
-
-        // เอาเวลาที่ใหม่กว่า (ค่ามากกว่า) ขึ้นมาไว้บนสุด
-        return timeB - timeA;
-    });
-
-    eventsLinksData.forEach(link => {
-        const div = document.createElement('div');
-        div.className = 'link-item d-flex justify-content-between align-items-center flex-wrap';
-        div.innerHTML = `
-            <div class="mb-2 mb-md-0 d-flex align-items-center gap-3">
-                <a href="${link.url}" target="_blank" class="btn px-4 fw-bold text-white shadow-sm" style="background: #00b894; border: none;">
-                    <i class="fas fa-external-link-alt me-2"></i> ${link.name}
-                </a>
-                <small class="text-muted"><i class="far fa-clock"></i> ${link.timestamp}</small>
-            </div>
-            <div class="btn-group shadow-sm">
-                <button class="btn btn-light border" onclick="previewLink('${link.url}', '${link.name}')"><i class="fas fa-eye text-info"></i></button>
-                <button class="btn btn-light border" onclick="deleteEventsLink('${link.id}')"><i class="fas fa-trash text-danger"></i></button>
-            </div>
-        `;
-        container.appendChild(div);
-    });
-}
+            eventsLinksData.forEach(link => {
+                const div = document.createElement('div');
+                div.className = 'link-row-item';
+                div.innerHTML = `
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <a href="${link.url}" target="_blank" class="btn rounded-pill px-4 fw-bold text-white shadow-sm" style="background: var(--accent-teal);">
+                            <i class="fas fa-external-link-alt me-2"></i> ${link.name}
+                        </a>
+                        <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+                            <i class="far fa-clock me-1"></i> ${link.timestamp}
+                        </span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light border rounded-pill px-3" onclick="previewLink('${link.url}', '${link.name}')"><i class="fas fa-eye text-primary"></i></button>
+                        <button class="btn btn-light border rounded-pill px-3" onclick="deleteEventsLink('${link.id}')"><i class="fas fa-trash text-danger"></i></button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
 
         window.deleteEventsLink = async function(id) {
             if(confirm('คุณต้องการลบรายการนี้ใช่หรือไม่?')) {
@@ -1748,8 +2309,14 @@
         window.renderReportPreview = function(type) {
             const prev = document.getElementById(`${type}-preview`);
             const inputs = document.querySelector(`#${type}-link`)?.closest('.report-inputs');
+            const badge = document.getElementById(`badge-${type}`);
             const data = fixedReportsData[type];
+
             if (data) {
+                if (badge) {
+                    badge.className = 'status-pill-soft done';
+                    badge.innerHTML = '<i class="fas fa-check me-1"></i> บันทึกแล้ว';
+                }
                 if (inputs) {
                     inputs.style.display = 'none';
                     const actionBtns = inputs.nextElementSibling;
@@ -1759,25 +2326,22 @@
                     }
                 }
                 
-                const titleElement = document.querySelector(`#card-${type} .card-header h6`);
+                const titleElement = document.querySelector(`#card-${type} .bento-card-header h6`);
                 const reportTitle = titleElement ? titleElement.innerText.trim() : 'รายงาน';
                 
                 prev.innerHTML = `
-                    <div class="alert alert-success d-flex flex-column mb-0">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <div>
-                                <span class="badge bg-success mb-1"><i class="fas fa-check-circle"></i> บันทึกข้อมูลแล้ว</span>
-                                <div style="font-size:0.85rem;" class="text-muted"><i class="fas fa-user-edit"></i> ผู้บันทึก: ${data.recorder}</div>
-                                ${data.email ? `<div style="font-size:0.85rem;" class="text-muted"><i class="fas fa-envelope"></i> รับผิดชอบโดย: ${data.email}</div>` : ''}
-                                <div style="font-size:0.85rem;" class="text-muted"><i class="far fa-clock"></i> อัพเดทล่าสุด: <span class="fw-bold">${data.timestamp}</span></div>
-                            </div>
+                    <div class="saved-report-box">
+                        <div class="mb-3">
+                            <div class="fw-bold text-dark mb-1" style="font-size:0.9rem;"><i class="fas fa-user-check text-success me-1"></i> ผู้บันทึก: ${data.recorder}</div>
+                            ${data.email ? `<div style="font-size:0.83rem;" class="text-muted"><i class="fas fa-envelope me-1"></i> ผู้รับผิดชอบ: ${data.email}</div>` : ''}
+                            <div style="font-size:0.83rem;" class="text-muted"><i class="far fa-clock me-1"></i> อัพเดทล่าสุด: <span class="fw-bold text-dark">${data.timestamp}</span></div>
                         </div>
-                        <div class="btn-group mt-2 flex-wrap gap-1">
-                            <button class="btn btn-sm btn-primary border-0 shadow-sm px-3 rounded" onclick="quickUpdateReport('${type}')" title="อัพเดทเวลาเป็นปัจจุบัน"><i class="fas fa-sync-alt"></i> อัพเดทเวลา</button>
-                            <button class="btn btn-sm btn-warning border-0 shadow-sm px-3 rounded" onclick="prepareNotify('${type}', '${reportTitle}')" title="แจ้งเตือนผู้รับผิดชอบ"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                            <button class="btn btn-sm btn-info text-white border-0 shadow-sm px-3 rounded" onclick="prepareSendReport('${type}', '${reportTitle}')" title="ส่งรายงานให้ผู้บังคับบัญชา"><i class="fas fa-paper-plane"></i> ส่งรายงาน</button>
-                            <a href="${data.url}" target="_blank" class="btn btn-sm btn-light border rounded"><i class="fas fa-external-link-alt text-primary"></i> เปิด</a>
-                            <button class="btn btn-sm btn-light border rounded" onclick="editReport('${type}')"><i class="fas fa-edit text-secondary"></i> แก้ไข</button>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-sm btn-dark rounded-pill px-3 fw-bold" onclick="quickUpdateReport('${type}')" title="อัพเดทเวลาเป็นปัจจุบัน"><i class="fas fa-sync-alt me-1"></i> อัพเดทเวลา</button>
+                            <button class="btn btn-sm btn-warning rounded-pill px-3 fw-bold" onclick="prepareNotify('${type}', '${reportTitle}')" title="แจ้งเตือนผู้รับผิดชอบ"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                            <button class="btn btn-sm btn-info text-white rounded-pill px-3 fw-bold" onclick="prepareSendReport('${type}', '${reportTitle}')" title="ส่งรายงานให้ผู้บังคับบัญชา"><i class="fas fa-paper-plane me-1"></i> ส่งรายงาน</button>
+                            <a href="${data.url}" target="_blank" class="btn btn-sm btn-light border rounded-pill px-3"><i class="fas fa-external-link-alt text-primary"></i> เปิด</a>
+                            <button class="btn btn-sm btn-light border rounded-pill px-3" onclick="editReport('${type}')"><i class="fas fa-edit text-secondary"></i> แก้ไข</button>
                         </div>
                     </div>
                 `;
@@ -1787,8 +2351,14 @@
         window.renderAllFixedReportPreviews = function() {
             const types = ['nursing', 'risk', 'refer', 'wound', 'wound-follow', 'death', 'palliative', 'ht-urgency', 'diarrhea', 'psych', 'incident', 'refuse', 'revisit', 'satisfaction', 'satisfaction-monthly'];
             types.forEach(t => {
-                if (fixedReportsData[t]) renderReportPreview(t);
-                else {
+                const badge = document.getElementById(`badge-${t}`);
+                if (fixedReportsData[t]) {
+                    renderReportPreview(t);
+                } else {
+                    if (badge) {
+                        badge.className = 'status-pill-soft';
+                        badge.innerText = 'รอดำเนินการ';
+                    }
                     const inp = document.querySelector(`#${t}-link`)?.closest('.report-inputs');
                     if (inp) {
                         inp.style.display = 'block';
@@ -1861,25 +2431,25 @@
                 div.className = 'col-lg-6 col-md-12 mb-4 report-grid-item';
                 div.setAttribute('data-title', r.title);
                 div.innerHTML = `
-                    <div class="card" id="card-custom-${r.id}">
-                        <div class="card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'custom_${r.id}', '${r.title}')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
-                            <h6><span class="header-icon-wrapper" style="background:#34495e;"><i class="fas fa-file-alt"></i></span> ${r.title}</h6>
+                    <div class="bento-card" id="card-custom-${r.id}">
+                        <div class="bento-card-header" style="cursor: pointer;" onmouseenter="showPreview(event, 'custom_${r.id}', '${r.title}')" onmousemove="positionPreviewBox(event)" onmouseleave="hidePreview()">
+                            <h6 class="bento-card-title"><span class="icon-squircle" style="background: linear-gradient(135deg, #1e293b, #334155);"><i class="fas fa-file-alt"></i></span> ${r.title}</h6>
+                            <span class="status-pill-soft done"><i class="fas fa-check me-1"></i> บันทึกแล้ว</span>
                         </div>
-                        <div class="card-body">
-                            <div class="alert alert-success d-flex flex-column mb-0">
-                                <div class="mb-2">
-                                    <span class="badge bg-success mb-1"><i class="fas fa-check-circle"></i> บันทึกข้อมูลแล้ว</span>
-                                    <div style="font-size:0.85rem;" class="text-muted"><i class="fas fa-user-edit"></i> ผู้บันทึก: ${r.recorder}</div>
-                                    ${r.email ? `<div style="font-size:0.85rem;" class="text-muted"><i class="fas fa-envelope"></i> รับผิดชอบโดย: ${r.email}</div>` : ''}
-                                    <div style="font-size:0.85rem;" class="text-muted"><i class="far fa-clock"></i> อัพเดทล่าสุด: <span class="fw-bold">${r.timestamp}</span></div>
+                        <div class="card-body p-4">
+                            <div class="saved-report-box">
+                                <div class="mb-3">
+                                    <div class="fw-bold text-dark mb-1" style="font-size:0.9rem;"><i class="fas fa-user-check text-success me-1"></i> ผู้บันทึก: ${r.recorder}</div>
+                                    ${r.email ? `<div style="font-size:0.83rem;" class="text-muted"><i class="fas fa-envelope me-1"></i> ผู้รับผิดชอบ: ${r.email}</div>` : ''}
+                                    <div style="font-size:0.83rem;" class="text-muted"><i class="far fa-clock me-1"></i> อัพเดทล่าสุด: <span class="fw-bold text-dark">${r.timestamp}</span></div>
                                 </div>
-                                <div class="btn-group mt-2 flex-wrap gap-1">
-                                    <button class="btn btn-sm btn-primary border-0 shadow-sm px-3 rounded" onclick="quickUpdateCustomReport('${r.id}')" title="อัพเดทเวลาเป็นปัจจุบัน"><i class="fas fa-sync-alt"></i> อัพเดทเวลา</button>
-                                    <button class="btn btn-sm btn-warning border-0 shadow-sm px-3 rounded" onclick="prepareNotify('custom_${r.id}', '${r.title}')" title="แจ้งเตือนผู้รับผิดชอบ"><i class="fas fa-bell"></i> แจ้งเตือน</button>
-                                    <button class="btn btn-sm btn-info text-white border-0 shadow-sm px-3 rounded" onclick="prepareSendReport('custom_${r.id}', '${r.title}')" title="ส่งรายงานให้ผู้บังคับบัญชา"><i class="fas fa-paper-plane"></i> ส่งรายงาน</button>
-                                    <a href="${r.url}" target="_blank" class="btn btn-sm btn-light border rounded"><i class="fas fa-external-link-alt text-primary"></i> เปิด</a>
-                                    <button class="btn btn-sm btn-light border rounded" onclick="editCustomReport('${r.id}')"><i class="fas fa-edit text-secondary"></i> แก้ไข</button>
-                                    <button class="btn btn-sm btn-light border rounded" onclick="deleteCustomReport('${r.id}')"><i class="fas fa-trash text-danger"></i> ลบ</button>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="btn btn-sm btn-dark rounded-pill px-3 fw-bold" onclick="quickUpdateCustomReport('${r.id}')" title="อัพเดทเวลาเป็นปัจจุบัน"><i class="fas fa-sync-alt me-1"></i> อัพเดทเวลา</button>
+                                    <button class="btn btn-sm btn-warning rounded-pill px-3 fw-bold" onclick="prepareNotify('custom_${r.id}', '${r.title}')" title="แจ้งเตือนผู้รับผิดชอบ"><i class="fas fa-bell me-1"></i> แจ้งเตือน</button>
+                                    <button class="btn btn-sm btn-info text-white rounded-pill px-3 fw-bold" onclick="prepareSendReport('custom_${r.id}', '${r.title}')" title="ส่งรายงานให้ผู้บังคับบัญชา"><i class="fas fa-paper-plane me-1"></i> ส่งรายงาน</button>
+                                    <a href="${r.url}" target="_blank" class="btn btn-sm btn-light border rounded-pill px-3"><i class="fas fa-external-link-alt text-primary"></i> เปิด</a>
+                                    <button class="btn btn-sm btn-light border rounded-pill px-3" onclick="editCustomReport('${r.id}')"><i class="fas fa-edit text-secondary"></i> แก้ไข</button>
+                                    <button class="btn btn-sm btn-light border rounded-pill px-3" onclick="deleteCustomReport('${r.id}')"><i class="fas fa-trash text-danger"></i> ลบ</button>
                                 </div>
                             </div>
                         </div>
@@ -1898,7 +2468,7 @@
             document.getElementById('customReportRecorderInput').value = r.recorder;
             document.getElementById('customReportEmailInput').value = r.email || '';
             editingCustomReportId = id;
-            document.getElementById('addCustomReportButton').innerHTML = '<i class="fas fa-save"></i> อัปเดต';
+            document.getElementById('addCustomReportButton').innerHTML = '<i class="fas fa-save me-1"></i> อัปเดตรายงาน';
             document.getElementById('cancelEditCustomReportButton').classList.remove('d-none');
             document.getElementById('card-add-custom-report').scrollIntoView({behavior:'smooth'});
             window.showAllReports(); 
@@ -1910,7 +2480,7 @@
             document.getElementById('customReportRecorderInput').value = '';
             document.getElementById('customReportEmailInput').value = '';
             editingCustomReportId = null;
-            document.getElementById('addCustomReportButton').innerHTML = '<i class="fas fa-plus"></i> บันทึก';
+            document.getElementById('addCustomReportButton').innerHTML = '<i class="fas fa-plus me-1"></i> บันทึกรายงานใหม่';
             document.getElementById('cancelEditCustomReportButton').classList.add('d-none');
         }
 
@@ -1927,7 +2497,8 @@
                 const a = document.createElement('a');
                 a.href = '#';
                 a.className = 'toc-link';
-                a.innerHTML = `<i class="${icon}"></i> <span>${title}</span>`;
+                a.setAttribute('data-target', id);
+                a.innerHTML = `<i class="${icon}"></i> <span class="text-truncate">${title}</span>`;
                 
                 a.onclick = (e) => {
                     e.preventDefault();
@@ -1966,11 +2537,11 @@
 
         window.showNotification = function(msg, type) {
             const notif = document.createElement('div');
-            notif.className = `alert alert-${type} position-fixed top-0 end-0 m-3 shadow-sm`;
+            notif.className = `alert alert-${type} position-fixed top-0 end-0 m-3 shadow-lg rounded-pill px-4 fw-bold`;
             notif.style.zIndex = '9999';
             notif.innerHTML = msg;
             document.body.appendChild(notif);
-            setTimeout(() => notif.remove(), 3000);
+            setTimeout(() => notif.remove(), 3200);
         }
 
         window.scrollToTop = () => window.scrollTo({top: 0, behavior: 'smooth'});
