@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPD3 REPORT KSH - โรงพยาบาลคอนสาร</title>
+    <title>IPD3 REPORT KSH - KHONSAN HOSPITAL</title>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -24,8 +24,11 @@
             --text-secondary: #6b7280;
             --radius-xl: 28px;
             --radius-lg: 20px;
+
             --radius-md: 14px;
             --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --mobile-nav-height: 70px;
+
         }
 
         html {
@@ -762,27 +765,382 @@
             overflow: hidden;
         }
 
-        /* Responsive Adjustments */
+
+        /* ==========================================
+           WORKFLOW SOP SHEET (ขั้นตอนการอัพเดทรายงาน)
+           ========================================== */
+        .sop-modal-header {
+            background: #141518;
+            color: #ffffff;
+            padding: 24px 28px 20px 28px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sop-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 4px;
+        }
+
+        .sop-list {
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .sop-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eef0f3;
+            position: relative;
+        }
+
+        .sop-item:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+
+        .sop-item:first-child {
+            padding-top: 4px;
+        }
+
+        .sop-index {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #141518;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .sop-item.is-final .sop-index {
+            background: #009975;
+        }
+
+        .sop-title {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: #181a1f;
+            line-height: 1.4;
+        }
+
+        .sop-desc {
+            font-size: 0.85rem;
+            color: #5b6270;
+            margin-top: 2px;
+            line-height: 1.45;
+        }
+
+        .sop-caution-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .sop-keycap {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 1px 0 #d1d5db;
+            color: #111827;
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            vertical-align: baseline;
+        }
+
+        /* ==========================================
+           MOBILE APP BOTTOM NAVIGATOR (ซ่อนบน Desktop)
+           ========================================== */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        /* Responsive Adjustments (Mobile App Look เฉพาะในมือถือ) */
         @media (max-width: 992px) {
-            body { padding: 8px; }
+            body {
+                padding: 0;
+                padding-bottom: calc(var(--mobile-nav-height) + 18px);
+                background-color: #f2f4f8;
+            }
+
+            .app-shell {
+                border-radius: 0;
+                box-shadow: none;
+                background: #f2f4f8;
+            }
+
+            /* Mobile App Curved Header */
+            .hero-dark-zone {
+                border-bottom-left-radius: 30px;
+                border-bottom-right-radius: 30px;
+                padding: 18px 16px 40px 16px;
+                box-shadow: 0 10px 28px rgba(18, 19, 22, 0.22);
+            }
+
+            .top-navbar {
+                margin-bottom: 18px;
+            }
+
+            /* ซ่อนแถบเมนูบนในมือถือ แล้วย้ายไป Bottom Navigator */
+            #mainTabs {
+                display: none !important;
+            }
+
+            .top-controls .btn-orange-glow,
+            .top-controls .btn-dark-glass {
+                padding: 6px 12px;
+                font-size: 0.78rem;
+            }
+
             .hero-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
+                gap: 10px;
             }
+
             .hero-stat-left, .hero-stat-right {
                 display: none;
             }
-            .hero-main-title { font-size: 2rem; }
+
+            .hero-avatar-ring {
+                width: 54px;
+                height: 54px;
+                margin-bottom: 10px;
+            }
+
+            .hero-avatar-inner {
+                font-size: 1.35rem;
+            }
+
+            .hero-main-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.84rem;
+                margin-bottom: 10px;
+                padding: 0 8px;
+            }
+
+            /* KPI Strip Compact App Cards */
+            .kpi-strip-wrapper {
+                padding: 0 14px;
+                margin-top: -26px;
+            }
+
+            .kpi-bento-card {
+                padding: 14px 15px;
+                border-radius: 18px;
+            }
+
+            .kpi-title {
+                font-size: 0.84rem;
+            }
+
+            .kpi-sub {
+                font-size: 0.7rem;
+            }
+
+            .kpi-value {
+                font-size: 1.35rem;
+            }
+
+            /* Workspace Body */
             .workspace-body {
                 flex-direction: column;
-                padding: 20px 16px;
+                padding: 18px 14px 24px 14px;
             }
+
             .toc-sidebar {
-                display: none;
+                display: none !important;
             }
-            .kpi-strip-wrapper { padding: 0 16px; }
-            #hoverPreviewBox { display: none !important; }
+
+            .bento-card {
+                border-radius: 20px;
+            }
+
+            .bento-card-header {
+                padding: 14px 16px;
+            }
+
+            .bento-card-title {
+                font-size: 0.96rem;
+                gap: 10px;
+            }
+
+            .icon-squircle {
+                width: 34px;
+                height: 34px;
+                font-size: 0.9rem;
+            }
+
+            .card-body.p-4 {
+                padding: 16px !important;
+            }
+
+            /* Link Row Mobile Stack */
+            .link-row-item {
+                padding: 12px 14px;
+                border-radius: 16px;
+            }
+
+            .link-row-item > div:first-child {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .link-row-item > div:first-child a.btn {
+                flex-grow: 1;
+                text-align: left;
+                font-size: 0.88rem;
+                padding: 8px 14px;
+            }
+
+            .link-row-item > div:last-child {
+                width: 100%;
+                justify-content: flex-end;
+                border-top: 1px dashed #e5e7eb;
+                padding-top: 8px;
+            }
+
+            /* Saved Report Action Buttons Grid on Mobile */
+            .saved-report-box .d-flex.flex-wrap.gap-2 {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px !important;
+            }
+
+            .saved-report-box .d-flex.flex-wrap.gap-2 > button,
+            .saved-report-box .d-flex.flex-wrap.gap-2 > a {
+                width: 100%;
+                justify-content: center;
+                padding: 8px 10px;
+                font-size: 0.82rem;
+            }
+
+            /* Floating Scroll Top moved above Bottom Nav */
+            .floating-btn {
+                bottom: calc(var(--mobile-nav-height) + 14px);
+                right: 16px;
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            #hoverPreviewBox {
+                display: none !important;
+            }
+
+            /* ==========================================
+               MODERN FLOATING BOTTOM NAVIGATOR
+               ========================================== */
+            .mobile-bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: var(--mobile-nav-height);
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-top: 1px solid rgba(0, 0, 0, 0.06);
+                box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.07);
+                border-top-left-radius: 22px;
+                border-top-right-radius: 22px;
+                z-index: 1040;
+                justify-content: space-around;
+                align-items: center;
+                padding: 4px 6px env(safe-area-inset-bottom, 6px) 6px;
+            }
+
+            .m-nav-btn {
+                flex: 1;
+                border: none;
+                background: transparent;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                color: #6b7280;
+                font-family: 'Kanit', sans-serif;
+                font-size: 0.72rem;
+                font-weight: 500;
+                height: 100%;
+                position: relative;
+                transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                cursor: pointer;
+            }
+
+            .m-nav-icon-wrap {
+                position: relative;
+                width: 42px;
+                height: 28px;
+                border-radius: 999px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                transition: all 0.25s ease;
+            }
+
+            .m-nav-btn.active {
+                color: var(--accent-orange);
+                font-weight: 600;
+            }
+
+            .m-nav-btn.active .m-nav-icon-wrap {
+                background: #fff4ef;
+                color: var(--accent-orange);
+                transform: translateY(-2px);
+            }
+
+            .m-nav-badge {
+                position: absolute;
+                top: -3px;
+                right: -4px;
+                background: var(--dark-surface);
+                color: #fff;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.62rem;
+                padding: 1px 5px;
+                border-radius: 999px;
+                line-height: 1.2;
+            }
+
+            .m-nav-btn.active .m-nav-badge {
+                background: var(--accent-orange);
+            }
         }
+
     </style>
 </head>
 
@@ -800,28 +1158,33 @@
                     </div>
                     <div>
                         <div class="brand-title">IPD3 KSH</div>
-                        <div style="font-size: 0.72rem; color: rgba(255,255,255,0.55);">KONSARN HOSPITAL</div>
+                        <div style="font-size: 0.72rem; color: rgba(255,255,255,0.55);">KHONSAN HOSPITAL</div>
                     </div>
                 </a>
 
                 <!-- Center Pill Navigation -->
                 <ul class="nav nav-pills-modern" id="mainTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="registry-tab" data-bs-toggle="tab" data-bs-target="#registry" type="button" role="tab">
+                        <button class="nav-link active" id="registry-tab" data-bs-toggle="tab" data-bs-target="#registry" type="button" role="tab" onclick="syncMobileNav('registry')">
                             <i class="fas fa-clipboard-list"></i> ทะเบียนผู้ป่วยในชาย
                             <span class="nav-count-pill" id="nav-count-registry">0</span>
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button" role="tab">
+                        <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button" role="tab" onclick="syncMobileNav('events')">
                             <i class="fas fa-notes-medical"></i> เหตุการณ์และหัตถการ
                             <span class="nav-count-pill" id="nav-count-events">0</span>
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab">
+                        <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab" onclick="syncMobileNav('reports')">
                             <i class="fas fa-chart-pie"></i> รายงานประจำเดือน
                             <span class="nav-count-pill" id="nav-count-reports">0/15</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" type="button" onclick="openUpdateGuideModal()">
+                            <i class="fas fa-list-check"></i> ขั้นตอนแก้ไข/อัพเดท
                         </button>
                     </li>
                 </ul>
@@ -870,28 +1233,20 @@
                     </div>
                     <h1 class="hero-main-title">IPD3 REPORT KSH</h1>
                     <p class="hero-subtitle">
-                        ระบบบริหารจัดการและส่งรายงานประจำเดือน • งานพยาบาลผู้ป่วยในชาย โรงพยาบาลคอนสาร
+                        ระบบบริหารจัดการและส่งรายงานประจำเดือน • งานพยาบาลผู้ป่วยในชาย KHONSAN HOSPITAL
                     </p>
                     <div class="hero-id-pill" id="userIdDisplay">
                         <i class="fas fa-spinner fa-spin"></i> กำลังเชื่อมต่อฐานข้อมูล...
                     </div>
                 </div>
 
-                <!-- Right Live Counter -->
+                <!-- Right Live Date & Time -->
                 <div class="hero-stat-right">
-                    <div class="hero-stat-label">ความคืบหน้ารายงานเดือนนี้</div>
-                    <div class="hero-big-num" id="hero-completion-pct">00%</div>
-                    <div class="mini-bars">
-                        <span style="height: 10px;"></span>
-                        <span style="height: 18px;"></span>
-                        <span style="height: 25px;"></span>
-                        <span style="height: 15px;"></span>
-                        <span style="height: 26px;"></span>
-                        <span style="height: 20px;"></span>
-                        <span style="height: 14px;"></span>
-                        <span style="height: 22px;"></span>
-                        <span style="height: 11px;"></span>
-                        <span style="height: 16px;"></span>
+                    <div class="hero-stat-label" id="hero-live-date">กำลังโหลดวันที่...</div>
+                    <div class="hero-big-num" id="hero-live-time" style="font-size: 2.15rem; letter-spacing: 1px;">00:00:00</div>
+                    <div class="mt-2 d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill" style="background: rgba(255, 107, 43, 0.16); border: 1px solid rgba(255, 107, 43, 0.35); color: #ffb38a; font-family: 'Kanit', sans-serif; font-size: 0.82rem;">
+                        <i class="fas fa-bell" style="color: var(--accent-orange);"></i>
+                        <span>กรุณา update รายงานของคุณให้เป็นปัจจุบัน</span>
                     </div>
                 </div>
             </div>
@@ -903,7 +1258,7 @@
         <div class="kpi-strip-wrapper">
             <div class="row g-3">
                 <div class="col-6 col-lg-3">
-                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('registry-tab').click()">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="switchMobileTab('registry')">
                         <div>
                             <h6 class="kpi-title">ทะเบียนผู้ป่วยในชาย</h6>
                             <div class="kpi-sub">รายการลิงก์ที่จัดเก็บ</div>
@@ -918,7 +1273,7 @@
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('events-tab').click()">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="switchMobileTab('events')">
                         <div>
                             <h6 class="kpi-title">เหตุการณ์และหัตถการ</h6>
                             <div class="kpi-sub">บันทึกประจำเดือน</div>
@@ -933,7 +1288,7 @@
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('reports-tab').click()">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="switchMobileTab('reports')">
                         <div>
                             <h6 class="kpi-title">รายงานหลักที่บันทึกแล้ว</h6>
                             <div class="kpi-sub">จากทั้งหมด 15 ตัวชี้วัด</div>
@@ -948,7 +1303,7 @@
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="document.getElementById('reports-tab').click()">
+                    <div class="kpi-bento-card" style="cursor: pointer;" onclick="switchMobileTab('reports')">
                         <div>
                             <h6 class="kpi-title">รายงานสร้างเพิ่มเติม</h6>
                             <div class="kpi-sub">Custom Reports</div>
@@ -1075,8 +1430,11 @@
                             </div>
                         </div>
 
-                        <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                             <h5 class="fw-bold mb-0"><i class="fas fa-bookmark text-warning me-2"></i>รายงานตัวชี้วัดที่กำหนดไว้ล่วงหน้า (15 รายการ)</h5>
+                            <button class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-bold" onclick="openUpdateGuideModal()">
+                                <i class="fas fa-question-circle text-warning me-1"></i> ดูขั้นตอนการแก้ไข/อัพเดทรายงาน
+                            </button>
                         </div>
 
                         <div class="row" id="fixedReportsContainer">
@@ -1454,6 +1812,109 @@
     </div>
 
     <!-- ==========================================
+         MOBILE BOTTOM NAVIGATOR (เฉพาะมือถือ)
+         ========================================== -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <button class="m-nav-btn active" id="m-nav-registry" onclick="switchMobileTab('registry')">
+            <div class="m-nav-icon-wrap">
+                <i class="fas fa-clipboard-list"></i>
+                <span class="m-nav-badge" id="m-badge-registry">0</span>
+            </div>
+            <span>ทะเบียนผู้ป่วย</span>
+        </button>
+
+        <button class="m-nav-btn" id="m-nav-events" onclick="switchMobileTab('events')">
+            <div class="m-nav-icon-wrap">
+                <i class="fas fa-notes-medical"></i>
+                <span class="m-nav-badge" id="m-badge-events">0</span>
+            </div>
+            <span>เหตุการณ์</span>
+        </button>
+
+        <button class="m-nav-btn" id="m-nav-reports" onclick="switchMobileTab('reports')">
+            <div class="m-nav-icon-wrap">
+                <i class="fas fa-chart-pie"></i>
+                <span class="m-nav-badge" id="m-badge-reports">0/15</span>
+            </div>
+            <span>รายงานเดือน</span>
+        </button>
+
+        <button class="m-nav-btn" id="m-nav-guide" onclick="openUpdateGuideModal()">
+            <div class="m-nav-icon-wrap">
+                <i class="fas fa-list-check"></i>
+            </div>
+            <span>ขั้นตอนแก้ไข</span>
+        </button>
+    </nav>
+
+    <!-- ==========================================
+         MODAL: ขั้นตอนการแก้ไข/อัพเดทรายงาน
+         ========================================== -->
+    <div class="modal fade" id="updateGuideModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-modern">
+                <div class="sop-modal-header">
+                    <div class="sop-kicker">WORKFLOW SOP • KHONSAN HOSPITAL IPD3</div>
+                    <h5 class="modal-title fw-bold mb-0" style="font-size: 1.25rem; letter-spacing: -0.2px;">
+                        ขั้นตอนการแก้ไข / อัพเดทรายงาน
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-3 bg-white">
+                    <div class="sop-list">
+                        <div class="sop-item">
+                            <div class="sop-index">01</div>
+                            <div>
+                                <div class="sop-title">ไปที่รายงานที่คุณรับผิดชอบ</div>
+                                <div class="sop-desc">สามารถพิมพ์ค้นหาในช่องค้นหา หรือเลื่อนหารายงานได้ทันที</div>
+                                <div class="sop-caution-note">
+                                    <i class="fas fa-ban"></i> ไม่ต้องกดแก้ไข
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sop-item">
+                            <div class="sop-index">02</div>
+                            <div>
+                                <div class="sop-title">ไปที่ปุ่ม <span class="sop-keycap"><i class="fas fa-external-link-alt text-primary"></i> เปิด</span></div>
+                                <div class="sop-desc">กดปุ่มเปิดเพื่อเข้าสู่ไฟล์รายงานและปรับปรุงข้อมูลให้เป็นปัจจุบัน</div>
+                            </div>
+                        </div>
+
+                        <div class="sop-item">
+                            <div class="sop-index">03</div>
+                            <div>
+                                <div class="sop-title">กลับมาที่ระบบแล้วกด <span class="sop-keycap"><i class="fas fa-paper-plane text-info"></i> ส่งรายงาน</span></div>
+                                <div class="sop-desc">กดปุ่มส่งรายงานเพื่อเตรียมส่งแจ้งผู้บังคับบัญชา</div>
+                            </div>
+                        </div>
+
+                        <div class="sop-item">
+                            <div class="sop-index">04</div>
+                            <div>
+                                <div class="sop-title">ตรวจสอบความถูกต้อง และกด <span class="sop-keycap"><i class="fas fa-check text-success"></i> ยืนยัน</span></div>
+                                <div class="sop-desc">ตรวจสอบอีเมลปลายทางและกดยืนยันการส่งรายงาน</div>
+                            </div>
+                        </div>
+
+                        <div class="sop-item is-final">
+                            <div class="sop-index"><i class="fas fa-check"></i></div>
+                            <div>
+                                <div class="sop-title">เสร็จสิ้นโดยการกด <span class="sop-keycap"><i class="fas fa-sync-alt"></i> อัพเดทเวลา</span></div>
+                                <div class="sop-desc">กดปุ่มอัพเดทเวลาและยืนยันเพื่อบันทึกเวลาส่งล่าสุดเข้าระบบ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-between align-items-center">
+                    <span class="text-muted" style="font-size: 0.78rem;">งานพยาบาลผู้ป่วยในชาย</span>
+                    <button type="button" class="btn btn-dark px-4 rounded-pill fw-bold" style="font-size: 0.88rem;" data-bs-dismiss="modal">รับทราบและปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
          MODALS (Preserved 100%)
          ========================================== -->
     <div class="modal fade" id="supervisorSettingsModal" tabindex="-1" aria-hidden="true">
@@ -1649,6 +2110,30 @@
         let currentReportToSend = null;
         let currentNotifyToSend = null;
 
+        // Mobile Tab Switcher & Sync
+        window.switchMobileTab = function(tabKey) {
+            const tabBtn = document.getElementById(`${tabKey}-tab`);
+            if (tabBtn) {
+                const bsTab = new bootstrap.Tab(tabBtn);
+                bsTab.show();
+            }
+            window.syncMobileNav(tabKey);
+            const workspace = document.querySelector('.workspace-body');
+            if (workspace && window.innerWidth <= 992) {
+                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        window.syncMobileNav = function(tabKey) {
+            document.querySelectorAll('.m-nav-btn').forEach(btn => btn.classList.remove('active'));
+            const activeMNav = document.getElementById(`m-nav-${tabKey}`);
+            if (activeMNav) activeMNav.classList.add('active');
+        }
+
+        window.openUpdateGuideModal = function() {
+            new bootstrap.Modal(document.getElementById('updateGuideModal')).show();
+        }
+
         // Helper: Update Live Dashboard KPIs & Hero Counters
         function updateDashboardMetrics() {
             const regCount = registryLinksData.length;
@@ -1667,8 +2152,14 @@
             document.getElementById('nav-count-events').innerText = evtCount;
             document.getElementById('nav-count-reports').innerText = `${fixedCount}/15`;
 
+            const mReg = document.getElementById('m-badge-registry');
+            const mEvt = document.getElementById('m-badge-events');
+            const mRep = document.getElementById('m-badge-reports');
+            if (mReg) mReg.innerText = regCount;
+            if (mEvt) mEvt.innerText = evtCount;
+            if (mRep) mRep.innerText = `${fixedCount}/15`;
+
             document.getElementById('hero-total-links').innerText = String(totalLinks).padStart(3, '0');
-            document.getElementById('hero-completion-pct').innerText = `${String(pct).padStart(2, '0')}%`;
 
             const gaugePctText = document.getElementById('gauge-percent-text');
             const gaugeSub = document.getElementById('gauge-subtext');
@@ -1676,7 +2167,33 @@
             if (gaugeSub) gaugeSub.innerText = `บันทึกแล้ว ${fixedCount} จาก 15 รายการหลัก`;
         }
 
+        function startHeroClock() {
+            const updateClock = () => {
+                const now = new Date();
+                const dateEl = document.getElementById('hero-live-date');
+                const timeEl = document.getElementById('hero-live-time');
+                if (dateEl) {
+                    dateEl.innerText = now.toLocaleDateString('th-TH', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                }
+                if (timeEl) {
+                    timeEl.innerText = now.toLocaleTimeString('th-TH', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    }) + ' น.';
+                }
+            };
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
+            startHeroClock();
             try {
                 app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
@@ -1942,6 +2459,7 @@
             const reportsTabButton = document.querySelector('#reports-tab');
             const bsTab = new bootstrap.Tab(reportsTabButton);
             bsTab.show();
+            window.syncMobileNav('reports');
 
             document.getElementById('searchInput').value = '';
             const allItems = document.querySelectorAll('.report-grid-item');
